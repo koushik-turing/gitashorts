@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gita Shorts Studio • భగవద్గీత షార్ట్స్</title>
+  <meta name="description" content="Make free Bhagavad Gita Shorts in Telugu and English. Pick a shloka, add your logo, download MP4.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23e2570c'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white'%3E%E0%A5%90%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Serif+Telugu:wght@500;700&family=Tiro+Devanagari+Sanskrit&family=Noto+Serif:ital,wght@0,500;0,700;1,500&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="inappBanner" class="banner hidden">
+    <span data-i18n="inapp">To download, open this page in Chrome / Safari: tap ⋮ or ••• → "Open in browser".</span>
+    <button class="banner-x" onclick="this.parentElement.classList.add('hidden')">✕</button>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <span class="om">ॐ</span>
+      <div>
+        <h1 data-i18n="title">Gita Shorts Studio</h1>
+        <p class="sub" data-i18n="subtitle">Make Bhagavad Gita Shorts in Telugu &amp; English — free</p>
+      </div>
+    </div>
+    <div class="ui-lang">
+      <button id="uiTe" class="chip" onclick="App.setUiLang('te')">తెలుగు</button>
+      <button id="uiEn" class="chip" onclick="App.setUiLang('en')">English</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="preview">
+      <div class="canvas-wrap"><canvas id="cv" width="1080" height="1920"></canvas></div>
+      <div class="rec-row">
+        <button id="btnMake" class="btn primary" onclick="App.makeVideo()"><span data-i18n="make">🎬 Make Video</span></button>
+        <button class="btn" onclick="App.downloadPng()"><span data-i18n="png">🖼️ Image</span></button>
+      </div>
+      <div id="recStatus" class="status hidden"></div>
+      <div id="resultBox" class="result hidden">
+        <video id="resultVideo" controls playsinline></video>
+        <div class="rec-row">
+          <a id="btnDownload" class="btn primary" download><span data-i18n="download">⬇️ Download</span></a>
+          <button id="btnShare" class="btn hidden" onclick="App.shareVideo()"><span data-i18n="share">📤 Share</span></button>
+        </div>
+        <p id="fileNote" class="hint"></p>
+      </div>
+    </section>
+
+    <section class="controls">
+      <!-- 1. Shloka -->
+      <div class="card">
+        <h2 data-i18n="s1">1 · Choose a shloka</h2>
+        <div class="row2">
+          <label><span data-i18n="chapter">Chapter</span>
+            <select id="selChapter" onchange="App.onChapter()"></select></label>
+          <label><span data-i18n="shloka">Shloka</span>
+            <select id="selVerse" onchange="App.onVerse()"></select></label>
+        </div>
+        <div class="row-btns">
+          <button class="btn small" onclick="App.step(-1)">◀</button>
+          <button class="btn small" onclick="App.today()" data-i18n="today">🌅 Today's shloka</button>
+          <button class="btn small" onclick="App.random()" data-i18n="random">🔀 Random</button>
+          <button class="btn small" onclick="App.step(1)">▶</button>
+        </div>
+        <p class="hint" data-i18n="topicsHint">Popular shlokas by topic:</p>
+        <div id="topicChips" class="chips"></div>
+        <div id="topicList" class="chips list"></div>
+        <input id="search" type="search" data-i18n-ph="searchPh" placeholder="Search: karma, మనసు, 2.47 …" oninput="App.onSearch()">
+        <div id="searchResults" class="chips list"></div>
+      </div>
+
+      <!-- 2. Language -->
+      <div class="card">
+        <h2 data-i18n="s2">2 · Language</h2>
+        <label><span data-i18n="script">Shloka written in</span></label>
+        <div class="seg" id="segScript">
+          <button data-v="te">తెలుగు లిపి</button>
+          <button data-v="dev">देवनागरी</button>
+          <button data-v="en">English letters</button>
+        </div>
+        <label><span data-i18n="meaning">Meaning</span></label>
+        <div class="seg" id="segMeaning">
+          <button data-v="te">తెలుగు</button>
+          <button data-v="en">English</button>
+          <button data-v="both" data-i18n="both">Both</button>
+          <button data-v="none" data-i18n="none">None</button>
+        </div>
+        <p id="meaningNote" class="hint warn hidden" data-i18n="noMeaning">Meaning for this shloka is not added yet. You can type your own below.</p>
+        <details>
+          <summary data-i18n="ownMeaning">✍️ Write your own meaning (optional)</summary>
+          <textarea id="ownTe" rows="3" placeholder="తెలుగు భావం…" oninput="App.redraw()"></textarea>
+          <textarea id="ownEn" rows="3" placeholder="English meaning…" oninput="App.redraw()"></textarea>
+        </details>
+      </div>
+
+      <!-- 3. Look -->
+      <div class="card">
+        <h2 data-i18n="s3">3 · Look</h2>
+        <div id="themeChips" class="chips"></div>
+        <label><span data-i18n="duration">Video length</span></label>
+        <div class="seg" id="segDur">
+          <button data-v="15">15s</button>
+          <button data-v="30">30s</button>
+          <button data-v="60">60s</button>
+        </div>
+      </div>
+
+      <!-- 4. Brand -->
+      <div class="card">
+        <h2 data-i18n="s4">4 · Your channel (saved on this phone)</h2>
+        <label><span data-i18n="logo">Logo (round image)</span>
+          <input id="logoFile" type="file" accept="image/*" onchange="App.onLogo(event)"></label>
+        <div class="row-btns"><button class="btn small" onclick="App.clearLogo()" data-i18n="removeLogo">Remove logo</button></div>
+        <label><span data-i18n="channel">Channel name</span>
+          <input id="brandName" type="text" maxlength="40" placeholder="Gita Daily" oninput="App.onBrand()"></label>
+        <label><span data-i18n="handle">Handle / website</span>
+          <input id="brandHandle" type="text" maxlength="40" placeholder="@gitadaily" oninput="App.onBrand()"></label>
+        <label><span data-i18n="cta">Message on video</span>
+          <input id="brandCta" type="text" maxlength="60" oninput="App.onBrand()"></label>
+        <label><span data-i18n="qrLink">QR code link (e.g. your YouTube channel)</span>
+          <input id="brandQr" type="url" placeholder="https://youtube.com/@yourchannel" oninput="App.onBrand()"></label>
+      </div>
+
+      <!-- 5. Music -->
+      <div class="card">
+        <h2 data-i18n="s5">5 · Sound</h2>
+        <div class="seg" id="segSound">
+          <button data-v="drone" data-i18n="drone">🎵 Calm drone</button>
+          <button data-v="file" data-i18n="ownMusic">📁 My music</button>
+          <button data-v="none" data-i18n="silent">🔇 None</button>
+        </div>
+        <div id="fileMusicBox" class="hidden">
+          <input id="musicFile" type="file" accept="audio/*" onchange="App.onMusic(event)">
+          <label><span data-i18n="startAt">Start from</span> <b id="startLbl">0:00</b>
+            <input id="musicStart" type="range" min="0" max="0" step="0.5" value="0" oninput="App.onMusicStart()"></label>
+          <button class="btn small" onclick="App.testMusic()" data-i18n="test">▶ Test</button>
+          <p class="hint" data-i18n="musicHint">Use only music you have rights to. Songs copied from YouTube can get your Short blocked.</p>
+        </div>
+      </div>
+
+      <!-- 6. Caption -->
+      <div class="card">
+        <h2 data-i18n="s6">6 · Caption for YouTube</h2>
+        <textarea id="caption" rows="6" readonly></textarea>
+        <button class="btn small" onclick="App.copyCaption(this)" data-i18n="copy">📋 Copy</button>
+      </div>
+
+      <details class="card about">
+        <summary data-i18n="about">About &amp; credits</summary>
+        <p>Sanskrit text: <a href="https://github.com/vedicscriptures/bhagavad-gita" target="_blank" rel="noopener">vedicscriptures/bhagavad-gita</a> (GPL-3.0), converted to Telugu letters automatically.</p>
+        <p>Telugu &amp; English meanings: written for this site in simple words (draft, being reviewed).</p>
+        <p>Fonts: Google Fonts (Open Font License). QR code: qrcode-generator by Kazuhiko Arase (MIT).</p>
+        <p>Your videos are made on your own device. Nothing is uploaded.</p>
+      </details>
+    </section>
+  </main>
+
+  <script src="lib/qrcode.js"></script>
+  <script src="render.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
