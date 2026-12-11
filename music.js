@@ -49,7 +49,7 @@
     { id: "devotion", e: "🙏", te: "భక్తి", en: "Devotion", raga: "todi", inst: "flute", bpm: 56, dens: 0.7, tan: 0.7, bells: "soft" },
     { id: "peace", e: "🕊️", te: "ప్రశాంతం", en: "Peace", raga: "mohanam", inst: "veena", bpm: 50, dens: 0.6, tan: 0.7 },
     { id: "meditation", e: "🧘", te: "ధ్యానం", en: "Meditation", raga: "hindolam", inst: "flute", bpm: 40, dens: 0.35, pad: 1, om: 1, tan: 0.5 },
-    { id: "krishna", e: "🪈", te: "కృష్ణ మురళి", en: "Krishna flute", raga: "hamsadhwani", inst: "flute", bpm: 72, dens: 0.9, tan: 0.6 },
+    { id: "krishna", e: "🦚", te: "కృష్ణ మురళి", en: "Krishna flute", raga: "hamsadhwani", inst: "flute", bpm: 72, dens: 0.9, tan: 0.6 },
     { id: "uplift", e: "🌟", te: "ఉత్సాహం", en: "Uplifting", raga: "hamsadhwani", inst: "veena", bpm: 84, dens: 0.9, tan: 0.5, drum: 0.7 },
     { id: "courage", e: "💪", te: "ధైర్యం", en: "Courage", raga: "shuddhasaveri", inst: "veena", bpm: 92, dens: 0.9, tan: 0.5, drum: 1 },
     { id: "evening", e: "🌙", te: "సాయంత్రం", en: "Evening", raga: "kalyani", inst: "flute", bpm: 58, dens: 0.7, tan: 0.7 },
