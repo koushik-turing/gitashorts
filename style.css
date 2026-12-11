@@ -78,3 +78,8 @@ details summary { cursor: pointer; color: var(--gold); font-size: 14px; }
 .btn.test { background: #065f46; border-color: #10b981; }
 .btn.stopping { background: #b91c1c; border-color: #ef4444; }
 #customCard input, #customCard textarea { margin-top: 6px; }
+.style-chips .chip { font-size: 12.5px; padding: 6px 9px; }
+.lib-btns { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; align-items: center; }
+label.check { flex-direction: row; align-items: center; gap: 5px; white-space: nowrap; font-size: 13px; cursor: pointer; }
+.vol-row { flex-direction: row; align-items: center; gap: 10px; white-space: nowrap; }
+@media (max-width: 420px) { .lib-btns { grid-template-columns: 1fr 1fr; } }

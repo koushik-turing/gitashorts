@@ -155,9 +155,19 @@
         </div>
         <label><span data-i18n="soundType">Sound in the video</span></label>
         <div class="seg" id="segSound">
-          <button data-v="drone" data-i18n="drone">🎵 Calm drone</button>
+          <button data-v="lib" data-i18n="libMusic">🎶 Music</button>
           <button data-v="file" data-i18n="ownMusic">📁 My music</button>
           <button data-v="none" data-i18n="silent">🔇 None</button>
+        </div>
+        <div id="libMusicBox" class="trim">
+          <div class="chips style-chips" id="styleChips"></div>
+          <div class="readout"><span><span data-i18n="selected">Selected</span>: <b id="styleLbl">—</b></span></div>
+          <div class="lib-btns">
+            <button class="btn small" onclick="App.newTune()" data-i18n="newTune">🔀 New tune</button>
+            <button class="btn small" onclick="App.styleToSong()" data-i18n="nameOnVideo">🏷️ Name on video</button>
+            <label class="check"><input type="checkbox" id="bellsChk" onchange="App.onBells()"> <span data-i18n="bells">🔔 Bells</span></label>
+          </div>
+          <p class="hint" data-i18n="musicMade">Made by this site in your browser — free to use, no copyright.</p>
         </div>
         <div id="fileMusicBox" class="trim hidden">
           <input id="musicFile" type="file" accept="audio/*,video/mp4" onchange="App.onMusic(event)">
@@ -169,6 +179,9 @@
           <input id="musicStart" type="range" min="0" max="0" step="0.5" value="0" oninput="App.onMusicStart()">
           <p class="hint" data-i18n="musicHint">Use only music you have rights to.</p>
         </div>
+        <label id="volRow" class="vol-row"><span data-i18n="volume">🔊 Volume</span>
+          <input id="vol" type="range" min="0.1" max="1" step="0.05" value="0.9" oninput="App.onVol()"></label>
+        <p id="musicPrep" class="status hidden"></p>
         <div class="trim-btns">
           <button id="btnPlayAll" class="btn small file-only" onclick="App.playAll()">▶ Play song</button>
           <button id="btnMark" class="btn small mark file-only" onclick="App.markStart(this)">🎯 Mark start</button>
@@ -187,6 +200,7 @@
         <summary data-i18n="about">About &amp; credits</summary>
         <p>Sanskrit text: <a href="https://github.com/vedicscriptures/bhagavad-gita" target="_blank" rel="noopener">vedicscriptures/bhagavad-gita</a> (GPL-3.0), converted to Telugu letters automatically.</p>
         <p>Telugu &amp; English meanings: written for this site in simple words (draft, being reviewed).</p>
+        <p>Music: made by this site's own code in your browser (traditional ragas, tunes generated fresh). Free to use, no copyright claims.</p>
         <p>Fonts: Google Fonts (Open Font License). QR code: qrcode-generator by Kazuhiko Arase (MIT).</p>
         <p>Your videos are made on your own device. Nothing is uploaded.</p>
       </details>
@@ -195,6 +209,7 @@
 
   <script src="lib/qrcode.js"></script>
   <script src="render.js"></script>
+  <script src="music.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

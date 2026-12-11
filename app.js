@@ -18,7 +18,11 @@
       s3: "3 · రూపం", duration: "వీడియో నిడివి",
       s4: "4 · మీ ఛానల్ (ఈ ఫోన్‌లో సేవ్ అవుతుంది)", logo: "లోగో (గుండ్రని చిత్రం)", removeLogo: "లోగో తీసివేయి",
       channel: "ఛానల్ పేరు", handle: "హ్యాండిల్ / వెబ్‌సైట్", cta: "వీడియోపై సందేశం", qrLink: "QR కోడ్ లింక్ (ఉదా: మీ YouTube ఛానల్)",
-      s5: "5 · శబ్దం & పాట", drone: "🎵 ప్రశాంత తంబుర", ownMusic: "📁 నా పాట", silent: "🔇 వద్దు", startAt: "ఇక్కడి నుండి", test: "🔁 పరీక్ష",
+      s5: "5 · శబ్దం & పాట", drone: "🎵 ప్రశాంత తంబుర", ownMusic: "📁 నా పాట", silent: "🔇 వద్దు", startAt: "ఇక్కడి నుండి", test: "▶ వినండి",
+      libMusic: "🎶 సంగీతం", auto: "✨ ఆటో", selected: "ఎంచుకున్నది", newTune: "🔀 కొత్త ట్యూన్", nameOnVideo: "🏷️ పేరు వీడియోపై",
+      bells: "🔔 గంటలు", volume: "🔊 శబ్దం", preparing: "🎶 సంగీతం తయారవుతోంది…", autoFor: "విషయానికి తగ్గది",
+      musicMade: "ఈ సైట్ మీ ఫోన్‌లోనే తయారు చేసే సంగీతం — ఉచితం, కాపీరైట్ లేదు.", musicCredit: "సంగీతం", madeHere: "గీతా షార్ట్స్ స్టూడియోలో తయారు",
+      noEngine: "ఈ బ్రౌజర్‌లో సంగీతం తయారు చేయలేము. Chrome వాడండి.",
       musicHint: "మీకు హక్కు ఉన్న సంగీతం మాత్రమే వాడండి.",
       s6: "6 · YouTube క్యాప్షన్", copy: "📋 కాపీ", about: "గురించి & క్రెడిట్స్",
       inapp: "డౌన్‌లోడ్ చేయడానికి ఈ పేజీని Chrome / Safari లో తెరవండి: ⋮ లేదా ••• నొక్కి \"Open in browser\" ఎంచుకోండి.",
@@ -44,7 +48,11 @@
       s3: "3 · Look", duration: "Video length",
       s4: "4 · Your channel (saved on this phone)", logo: "Logo (round image)", removeLogo: "Remove logo",
       channel: "Channel name", handle: "Handle / website", cta: "Message on video", qrLink: "QR code link (e.g. your YouTube channel)",
-      s5: "5 · Sound & song", drone: "🎵 Calm drone", ownMusic: "📁 My song", silent: "🔇 None", startAt: "Start from", test: "🔁 Test",
+      s5: "5 · Sound & song", drone: "🎵 Calm drone", ownMusic: "📁 My song", silent: "🔇 None", startAt: "Start from", test: "▶ Preview",
+      libMusic: "🎶 Music", auto: "✨ Auto", selected: "Selected", newTune: "🔀 New tune", nameOnVideo: "🏷️ Name on video",
+      bells: "🔔 Bells", volume: "🔊 Volume", preparing: "🎶 Preparing music…", autoFor: "matches the topic",
+      musicMade: "Made by this site in your browser — free to use, no copyright.", musicCredit: "Music", madeHere: "made with Gita Shorts Studio",
+      noEngine: "This browser cannot make the music. Please use Chrome.",
       musicHint: "Use only music you have rights to.",
       s6: "6 · Caption for YouTube", copy: "📋 Copy", about: "About & credits",
       inapp: "To download, open this page in Chrome / Safari: tap ⋮ or ••• → \"Open in browser\".",
@@ -61,7 +69,7 @@
     },
   };
 
-  const DEFAULTS = { uiLang: "te", script: "te", meaning: "both", theme: "saffron", dur: 30, sound: "drone", song: "", suggest: true,
+  const DEFAULTS = { uiLang: "te", script: "te", meaning: "both", theme: "saffron", dur: 30, sound: "lib", music: "auto", vol: 0.9, bells: false, tune: 0, song: "", suggest: true,
     brand: { name: "", handle: "", cta: "", qr: "", logo: "" }, last: { c: 2, v: 47 } };
 
   let S = load();
@@ -70,7 +78,11 @@
   const logoImg = new Image();
 
   function load() {
-    try { const s = JSON.parse(localStorage.getItem(STORE) || "{}"); return { ...DEFAULTS, ...s, brand: { ...DEFAULTS.brand, ...(s.brand || {}) } }; }
+    try {
+      const s = JSON.parse(localStorage.getItem(STORE) || "{}");
+      if (s.sound === "drone") { s.sound = "lib"; s.music = "tanpura"; }          // old setting from the first version
+      return { ...DEFAULTS, ...s, brand: { ...DEFAULTS.brand, ...(s.brand || {}) } };
+    }
     catch (e) { return JSON.parse(JSON.stringify(DEFAULTS)); }
   }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* storage full: ignore */ } }
@@ -84,7 +96,7 @@
     $("uiTe").classList.toggle("active", S.uiLang === "te"); $("uiEn").classList.toggle("active", S.uiLang === "en");
     $("brandCta").placeholder = tr("ctaDefault");
     fillChapters(); buildTopics(); buildThemes(); updateMeaningNote();
-    if (DATA) { paintSuggest(); paintPlayBtns(); }
+    if (DATA) { paintSuggest(); paintPlayBtns(); paintStyles(); }
   }
 
   /* ---------- data ---------- */
@@ -113,7 +125,7 @@
     cur = s; S.last = { c, v }; save(); customMode = false;
     $("selChapter").value = c; fillVerses(c); $("selVerse").value = v;
     $("ownTe").value = ""; $("ownEn").value = "";
-    updateMeaningNote(); paintSuggest(); relayout(true);
+    updateMeaningNote(); paintSuggest(); paintStyles(); relayout(true);
   }
 
   function meaningFor(s) {
@@ -243,32 +255,55 @@
     return Array.from({ length: 24 }, (_, i) => bins[Math.min(bins.length - 1, i + 1)] / 255);
   }
 
-  // Tanpura-style drone, made in code (no copyright). Returns a stop() function.
-  function startDrone(outs, seconds) {
-    const a = audio(), t0 = a.currentTime + 0.05, master = a.createGain();
-    master.gain.setValueAtTime(0, t0); master.gain.linearRampToValueAtTime(0.9, t0 + 1.2);
-    master.gain.setValueAtTime(0.9, t0 + Math.max(1.3, seconds - 1.5)); master.gain.linearRampToValueAtTime(0, t0 + seconds);
-    const lp = a.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2200; lp.connect(master);
-    outs.forEach((o) => master.connect(o));
-    const SA = 138.59;                                   // C# (common tanpura pitch)
-    const pattern = [SA * 1.5 / 2, SA, SA, SA / 2];      // Pa(lower), Sa, Sa, Sa(low)
-    const nodes = [];
-    for (let k = 0, tt = t0; tt < t0 + seconds; k++, tt += 0.95) {
-      const f = pattern[k % 4];
-      [[f, "sawtooth", 0.05], [f * 2.002, "triangle", 0.03]].forEach(([fr, type, vol]) => {
-        const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.value = fr;
-        g.gain.setValueAtTime(0.0001, tt); g.gain.exponentialRampToValueAtTime(vol, tt + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, tt + 3.6);
-        o.connect(g); g.connect(lp); o.start(tt); o.stop(tt + 3.7); nodes.push(o);
-      });
-    }
-    const pad = a.createOscillator(), pg = a.createGain(); pad.type = "sine"; pad.frequency.value = SA / 2; pg.gain.value = 0.06;
-    pad.connect(pg); pg.connect(lp); pad.start(t0); pad.stop(t0 + seconds); nodes.push(pad);
-    return () => { nodes.forEach((n) => { try { n.stop(); } catch (e) { } }); master.disconnect(); };
+  /* ---------- built-in music (music.js) ---------- */
+  const M = window.GitaMusic;
+  function topicOf() { const m = !customMode && cur && MEAN.meanings[key(cur.c, cur.v)]; return m && m.t ? m.t[0] : ""; }
+  function styleNow() { return S.music === "auto" || !M.STYLES.some((x) => x.id === S.music) ? M.autoStyle(customMode ? "" : topicOf(), cur && cur.c, cur && cur.v) : S.music; }
+  function tuneSeed() {
+    const base = customMode ? M.hash(customText().lines.join("|")) : (cur ? cur.c * 1000 + cur.v : 0);
+    return (base * 31 + (S.tune || 0) * 7919) >>> 0;
   }
+  let libBuf = null, libKey = "", libGain = null;
+  async function libBuffer(secs) {
+    const id = styleNow(), k = [id, secs, tuneSeed(), S.bells ? 1 : 0].join("|");
+    if (k === libKey && libBuf) return libBuf;
+    const p = $("musicPrep"); p.textContent = tr("preparing"); p.classList.remove("hidden");
+    await new Promise((r) => setTimeout(r, 30));                    // let the message paint first
+    try { libBuf = await M.render(id, secs, tuneSeed(), { bells: S.bells }); libKey = k; }
+    finally { p.classList.add("hidden"); }
+    return libBuf;
+  }
+  function playBuffer(buf, outs) {
+    const a = audio(), src = a.createBufferSource(), g = a.createGain();
+    src.buffer = buf; g.gain.value = S.vol; src.connect(g); outs.forEach((o) => g.connect(o));
+    src.start(); libGain = g;
+    return () => { try { src.stop(); } catch (e) { } try { g.disconnect(); } catch (e) { } if (libGain === g) libGain = null; };
+  }
+  function paintStyles() {
+    if (!M) return;
+    const box = $("styleChips"); box.innerHTML = "";
+    const lang = S.uiLang;
+    box.appendChild(chip(tr("auto"), () => pickStyle("auto"), S.music === "auto"));
+    M.STYLES.forEach((x) => box.appendChild(chip(`${x.e} ${lang === "te" ? x.te : x.en}`, () => pickStyle(x.id), S.music === x.id)));
+    const id = styleNow(), st = M.styleById(id);
+    $("styleLbl").textContent = (S.music === "auto" ? `${tr("auto")} → ` : "") + `${st.e} ${lang === "te" ? st.te : st.en} · ${M.label(id, lang)}`;
+    $("bellsChk").checked = !!S.bells;
+    updateCaption();
+  }
+  function pickStyle(id) { S.music = id; save(); stopAllPlay(); paintStyles(); }
+  App.newTune = () => { S.tune = (S.tune || 0) + 1; save(); stopAllPlay(); App.testMusic(); };
+  App.styleToSong = () => { $("songName").value = M.label(styleNow(), S.uiLang); App.onSong(); };
+  App.onBells = () => { S.bells = $("bellsChk").checked; save(); stopAllPlay(); };
+  App.onVol = () => {
+    S.vol = +$("vol").value; save();
+    const a = actx; if (!a) return;
+    if (libGain) libGain.gain.setValueAtTime(S.vol, a.currentTime);
+    if (musicGain && !recording) musicGain.gain.setValueAtTime(S.vol, a.currentTime);
+  };
 
   const span = () => TEST_DUR || S.dur;
   const fmt = (x) => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, "0")}`;
-  let trimStart = 0, playMode = "", stopTimer = null, droneStop = null;
+  let trimStart = 0, playMode = "", stopTimer = null, libStop = null;
 
   App.onMusic = (e) => {
     const f = e.target.files[0]; if (!f) return;
@@ -279,7 +314,7 @@
     musicEl.ontimeupdate = () => { $("nowLbl").textContent = fmt(musicEl.currentTime); };
     musicEl.onloadedmetadata = () => { trimStart = 0; clampTrim(); };
     musicEl.onended = () => { if (playMode === "all") stopAllPlay(); };
-    musicNode = a.createMediaElementSource(musicEl); musicGain = a.createGain();
+    musicNode = a.createMediaElementSource(musicEl); musicGain = a.createGain(); musicGain.gain.value = S.vol;
     musicNode.connect(musicGain); musicGain.connect(analyser);
   };
   function clampTrim() {
@@ -299,7 +334,7 @@
   function stopAllPlay() {
     clearTimeout(stopTimer);
     if (musicEl) musicEl.pause();
-    if (droneStop) { droneStop(); droneStop = null; }
+    if (libStop) { libStop(); libStop = null; }
     monitorOn = false; playMode = ""; if (DATA) paintPlayBtns();
   }
   App.playAll = async () => {
@@ -317,7 +352,12 @@
     const a = audio(); await a.resume();
     if (playMode === "test") { stopAllPlay(); return; }
     stopAllPlay();
-    if (S.sound === "drone") droneStop = startDrone([analyser], span());
+    if (S.sound === "lib") {
+      if (!M) { alert(tr("noEngine")); return; }
+      $("btnTest").disabled = true;
+      let buf; try { buf = await libBuffer(span()); } catch (e) { console.error(e); alert(tr("noEngine")); return; } finally { $("btnTest").disabled = false; }
+      libStop = playBuffer(buf, [analyser]);
+    }
     else if (S.sound === "file") { if (!musicEl) { alert(tr("needMusic")); return; } musicEl.currentTime = trimStart; await musicEl.play(); }
     else return;
     monitorOn = true; playMode = "test"; paintPlayBtns();
@@ -353,13 +393,16 @@
   }
   App.applyCustom = () => {
     if (!customText().lines.length) { alert(tr("needText")); return; }
-    customMode = true; updateMeaningNote(); paintSuggest(); relayout(true);
+    customMode = true; updateMeaningNote(); paintSuggest(); paintStyles(); relayout(true);
   };
   App.exitCustom = () => { if (customMode) select(cur.c, cur.v); };
   App.onCustomInput = () => { if (customMode) { if (!customText().lines.length) return; relayout(false); } };
 
   function soundUi() {
     $("fileMusicBox").classList.toggle("hidden", S.sound !== "file");
+    $("libMusicBox").classList.toggle("hidden", S.sound !== "lib");
+    $("volRow").classList.toggle("hidden", S.sound === "none");
+    $("btnTest").classList.toggle("hidden", S.sound === "none");
     document.querySelectorAll(".file-only").forEach((b) => b.classList.toggle("hidden", S.sound !== "file"));
   }
 
@@ -375,20 +418,26 @@
     if (!window.MediaRecorder || !cv.captureStream) { alert(tr("noRec")); return; }
     await document.fonts.ready; relayout(false);
     const secs = TEST_DUR || S.dur;
+    stopAllPlay();
+    let buf = null;
+    if (S.sound === "lib") {
+      if (!M) { alert(tr("noEngine")); return; }
+      $("btnMake").disabled = true;
+      try { buf = await libBuffer(secs); } catch (e) { console.error(e); alert(tr("noEngine")); $("btnMake").disabled = false; return; }
+    }
     const stream = cv.captureStream(30);
     let stopSound = () => {};
-    stopAllPlay();
     if (S.sound !== "none") {
       const a = audio(); await a.resume();
       const dest = a.createMediaStreamDestination();
-      if (S.sound === "drone") { stopSound = startDrone([dest, analyser], secs); monitorOn = true; }
+      if (S.sound === "lib") { stopSound = playBuffer(buf, [dest, analyser]); monitorOn = true; }
       else if (S.sound === "file" && musicEl) {
         musicGain.connect(dest); musicEl.currentTime = trimStart;
-        const g = musicGain.gain; g.cancelScheduledValues(a.currentTime); g.setValueAtTime(1, a.currentTime);
-        g.setValueAtTime(1, a.currentTime + Math.max(0, secs - 1.2)); g.linearRampToValueAtTime(0, a.currentTime + secs);
+        const g = musicGain.gain; g.cancelScheduledValues(a.currentTime); g.setValueAtTime(S.vol, a.currentTime);
+        g.setValueAtTime(S.vol, a.currentTime + Math.max(0, secs - 1.2)); g.linearRampToValueAtTime(0, a.currentTime + secs);
         await musicEl.play(); monitorOn = true;
         stopSound = () => { musicEl.pause(); try { musicGain.disconnect(dest); } catch (e) { }
-          musicGain.gain.cancelScheduledValues(a.currentTime); musicGain.gain.setValueAtTime(1, a.currentTime); };
+          musicGain.gain.cancelScheduledValues(a.currentTime); musicGain.gain.setValueAtTime(S.vol, a.currentTime); };
       }
       dest.stream.getAudioTracks().forEach((tk) => stream.addTrack(tk));
     }
@@ -431,11 +480,15 @@
   };
 
   /* ---------- caption ---------- */
+  function musicLine() {
+    if (S.sound !== "lib" || !M || (S.song || "").trim()) return [];
+    return [`🎵 ${tr("musicCredit")}: ${M.label(styleNow(), S.uiLang)} (${tr("madeHere")})`, ""];
+  }
   function updateCaption() {
     if (!cur) return;
     if (customMode) {
       const c = customText();
-      $("caption").value = [c.head || "భగవద్గీత", "", ...c.lines, "", c.ref, "", ...(S.song ? ["🎵 " + S.song, ""] : []),
+      $("caption").value = [c.head || "భగవద్గీత", "", ...c.lines, "", c.ref, "", ...(S.song ? ["🎵 " + S.song, ""] : []), ...musicLine(),
         "#BhagavadGita #భగవద్గీత #Gita #Krishna #శ్రీకృష్ణ #TeluguShorts #Shorts"].join("\n");
       return;
     }
@@ -446,6 +499,7 @@
     if (m.te) lines.push("భావం: " + m.te);
     if (m.en) lines.push("Meaning: " + m.en);
     if (S.song) lines.push("", "🎵 " + S.song);
+    else if (musicLine().length) lines.push("", musicLine()[0]);
     lines.push("", `Bhagavad Gita ${cur.c}.${cur.v} · ${ch.en} (${ch.te})`, "",
       "#BhagavadGita #భగవద్గీత #Gita #Krishna #శ్రీకృష్ణ #GitaShloka #TeluguShorts #Shorts #Sanatana #Dharma");
     $("caption").value = lines.join("\n");
@@ -466,10 +520,11 @@
     seg("segScript", "script", () => relayout(true));
     seg("segMeaning", "meaning", () => { updateMeaningNote(); relayout(true); });
     seg("segDur", "dur", clampTrim);
-    seg("segSound", "sound", () => { stopAllPlay(); soundUi(); }); soundUi();
+    seg("segSound", "sound", () => { stopAllPlay(); soundUi(); updateCaption(); }); soundUi();
+    $("vol").value = S.vol;
     $("songName").value = S.song || ""; clampTrim();
     const last = find(S.last.c, S.last.v) ? S.last : DEFAULTS.last;
-    select(last.c, last.v); paintSuggest(); paintPlayBtns();
+    select(last.c, last.v); paintSuggest(); paintPlayBtns(); paintStyles();
     // Fonts arrive from Google Fonts after the first paint: lay out again once they are in.
     await Promise.all(["Noto Serif Telugu", "Noto Sans Telugu", "Tiro Devanagari Sanskrit", "Noto Serif", "Poppins"].map((f) =>
       document.fonts.load(`700 40px "${f}"`, "అआa").catch(() => null)));
@@ -478,7 +533,7 @@
     window.__ready = true;
     requestAnimationFrame(frame);
   }
-  App._state = () => ({ S, cur, L, customMode, trimStart, playMode, bars: barLevels() });
+  App._state = () => ({ S, cur, L, customMode, trimStart, playMode, bars: barLevels(), style: M ? styleNow() : "", libKey });
   App._select = select;
   window.App = App;
   start().catch((e) => { console.error(e); document.body.insertAdjacentHTML("afterbegin", `<div class="banner">Error: ${e.message}</div>`); });
