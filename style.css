@@ -64,3 +64,17 @@ details summary { cursor: pointer; color: var(--gold); font-size: 14px; }
   .preview { position: static; flex-basis: 100%; }
   .canvas-wrap { width: min(78vw, 320px); }
 }
+
+.yt-row { display: flex; gap: 6px; }
+.btn.yt { background: #dc2626; border-color: #dc2626; color: #fff; white-space: nowrap; padding: 9px 12px; font-size: 14px; }
+.toggle-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
+.suggest { background: #120a06; border: 1px dashed var(--saffron); border-radius: 10px; padding: 9px; display: flex; flex-direction: column; gap: 5px; }
+.suggest b { color: var(--gold); font-size: 14px; }
+.trim { background: #120a06; border: 1px dashed var(--saffron); border-radius: 10px; padding: 9px; display: flex; flex-direction: column; gap: 8px; }
+.readout { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--muted); }
+.readout b { color: var(--gold); }
+.trim-btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.btn.mark { background: #b45309; border-color: #f59e0b; }
+.btn.test { background: #065f46; border-color: #10b981; }
+.btn.stopping { background: #b91c1c; border-color: #ef4444; }
+#customCard input, #customCard textarea { margin-top: 6px; }

@@ -13,8 +13,8 @@
   };
 
   const FONTS = {
-    te:  (s, w) => `${w || 700} ${s}px "Noto Serif Telugu", "Noto Sans Telugu", serif`,
-    teSans: (s, w) => `${w || 600} ${s}px "Noto Sans Telugu", sans-serif`,
+    te:  (s, w) => `${w || 700} ${s}px "Noto Serif Telugu", "Noto Sans Telugu", "Tiro Devanagari Sanskrit", "Noto Serif", serif`,
+    teSans: (s, w) => `${w || 600} ${s}px "Noto Sans Telugu", "Poppins", "Tiro Devanagari Sanskrit", sans-serif`,
     dev: (s) => `${s}px "Tiro Devanagari Sanskrit", "Noto Serif", serif`,
     iast: (s) => `italic 500 ${s}px "Noto Serif", Georgia, serif`,
     en:  (s, w) => `${w || 500} ${s}px "Poppins", "Noto Sans", sans-serif`,
@@ -75,6 +75,14 @@
   /* ---------- content model ---------- */
   // st: { sh (shloka obj), script: te|dev|en, meaning: te|en|both|none, mTe, mEn, theme, brand, chapterName{te,en} }
   function texts(st) {
+    if (st.custom) {
+      const c = st.custom, all = c.head + " " + c.lines.join(" ") + " " + c.ref;
+      const isEn = !/[ఀ-౿]/.test(all);
+      const mTe = (st.meaning === "te" || st.meaning === "both") ? (st.mTe || "") : "";
+      const mEn = (st.meaning === "en" || st.meaning === "both") ? (st.mEn || "") : "";
+      return { isEn, custom: true, title: c.head || (isEn ? "Bhagavad Gita" : "శ్రీమద్భగవద్గీత"), chip: c.ref || "", chName: "",
+        speaker: "", shLines: c.lines, shFont: (s) => FONTS.te(s, 600), mTe, mEn, mLabel: isEn ? "Meaning" : (mTe ? "భావం" : "Meaning") };
+    }
     const sh = st.sh;
     const isEn = st.script === "en" && st.meaning === "en";
     const shLines = st.script === "dev" ? sh.dev : st.script === "en" ? sh.en : sh.te;
@@ -94,31 +102,44 @@
   }
 
   const BOX = { x: 90, w: 900, top: 380, bottom: 1500 };
+  const SONG_TOP = 1318;
 
   function layout(ctx, st) {
+    // Try roomy first; if something does not fit, give the shloka less room and allow smaller meaning text.
+    let L = null;
+    for (const [frac, shrink] of [[0.46, 0], [0.38, 4], [0.32, 8]]) {
+      L = layoutPass(ctx, st, frac, shrink);
+      if (L.ok) break;
+    }
+    return L;
+  }
+
+  function layoutPass(ctx, st, frac, shrink) {
     const T = texts(st);
     const innerW = BOX.w - 60;
-    const avail = BOX.bottom - BOX.top;
+    const bottom = st.song ? SONG_TOP - 20 : BOX.bottom;
+    const avail = bottom - BOX.top;
     const hasM = !!(T.mTe || T.mEn);
     const spH = T.speaker ? 56 : 0;
-    const shMaxH = (hasM ? avail * 0.46 : avail * 0.8) - spH, shMaxS = hasM ? 64 : 78;
-    const sh = fitNoWrap(ctx, T.shLines, T.shFont, innerW, shMaxH, shMaxS, 42, 1.55)
-            || fit(ctx, T.shLines, T.shFont, innerW, shMaxH, shMaxS, 30, 1.55);
+    const shMaxH = (hasM ? avail * frac : avail * 0.8) - spH, shMaxS = hasM ? 64 : 78;
+    const sh = fitNoWrap(ctx, T.shLines, T.shFont, innerW, shMaxH, shMaxS, 42 - shrink, 1.55)
+            || fit(ctx, T.shLines, T.shFont, innerW, shMaxH, shMaxS, 30 - shrink, 1.55);
+    if (!sh.ok && T.custom) Object.assign(sh, fit(ctx, T.shLines, T.shFont, innerW, shMaxH, 30, 22, 1.45));
     let mTe = null, mEn = null;
     const gap = 110;                                   // ornament + label between shloka and meaning
     if (hasM) {
       const left = avail - (sh.height + spH + 60) - gap;
       if (T.mTe && T.mEn) {
-        mTe = fit(ctx, [T.mTe], (s) => FONTS.teSans(s, 600), innerW, left * 0.55, 46, 24, 1.5);
-        mEn = fit(ctx, [T.mEn], (s) => FONTS.en(s, 500), innerW, left - mTe.height - 24, 40, 22, 1.45);
-      } else if (T.mTe) mTe = fit(ctx, [T.mTe], (s) => FONTS.teSans(s, 600), innerW, left, 50, 26, 1.5);
-      else mEn = fit(ctx, [T.mEn], (s) => FONTS.en(s, 500), innerW, left, 46, 24, 1.45);
+        mTe = fit(ctx, [T.mTe], (s) => FONTS.teSans(s, 600), innerW, left * 0.55, 46, 24 - shrink, 1.5);
+        mEn = fit(ctx, [T.mEn], (s) => FONTS.en(s, 500), innerW, left - mTe.height - 24, 40, 22 - shrink, 1.45);
+      } else if (T.mTe) mTe = fit(ctx, [T.mTe], (s) => FONTS.teSans(s, 600), innerW, left, 50, 26 - shrink, 1.5);
+      else mEn = fit(ctx, [T.mEn], (s) => FONTS.en(s, 500), innerW, left, 46, 24 - shrink, 1.45);
     }
     const shBoxH = sh.height + spH + 60;
     const mH = hasM ? gap + (mTe ? mTe.height : 0) + (mEn ? mEn.height : 0) + (mTe && mEn ? 24 : 0) : 0;
     const total = shBoxH + mH;
     const y0 = BOX.top + Math.max(0, (avail - total) / 2);
-    const ok = sh.ok && (!mTe || mTe.ok) && (!mEn || mEn.ok);
+    const ok = sh.ok && (!mTe || mTe.ok) && (!mEn || mEn.ok) && total <= avail + 1;
     return { T, sh, mTe, mEn, spH, shBoxH, y0, ok, innerW };
   }
 
@@ -216,20 +237,26 @@
     // header
     ctx.textAlign = "center";
     ctx.fillStyle = th.gold; ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 16;
-    ctx.font = T.isEn ? FONTS.en(70, 700) : FONTS.te(72, 700);
+    let ts = 72; ctx.font = T.isEn ? FONTS.en(70, 700) : FONTS.te(ts, 700);
+    while (ctx.measureText(T.title).width > 940 && ts > 36) { ts -= 2; ctx.font = T.isEn ? FONTS.en(ts, 700) : FONTS.te(ts, 700); }
     ctx.fillText(T.title, 540, 190);
     ctx.shadowBlur = 0;
-    ctx.font = T.isEn ? FONTS.en(38, 600) : FONTS.teSans(38, 700);
-    const cw = ctx.measureText(T.chip).width + 70;
-    roundRect(ctx, 540 - cw / 2, 228, cw, 66, 33); ctx.fillStyle = th.accent; ctx.fill();
-    ctx.fillStyle = "#1a0d04"; ctx.fillText(T.chip, 540, 274);
+    if (T.chip) {
+      let cs = 38; ctx.font = T.isEn ? FONTS.en(cs, 600) : FONTS.teSans(cs, 700);
+      while (ctx.measureText(T.chip).width > 860 && cs > 24) { cs -= 2; ctx.font = T.isEn ? FONTS.en(cs, 600) : FONTS.teSans(cs, 700); }
+      const cw = ctx.measureText(T.chip).width + 70;
+      roundRect(ctx, 540 - cw / 2, 228, cw, 66, 33); ctx.fillStyle = th.accent; ctx.fill();
+      ctx.fillStyle = "#1a0d04"; ctx.fillText(T.chip, 540, 274);
+    }
     if (T.chName) {
       ctx.font = T.isEn ? FONTS.en(30, 500) : FONTS.teSans(30, 600);
       ctx.fillStyle = "rgba(255,255,255,0.82)"; ctx.fillText(T.chName, 540, 340);
     }
 
     // shloka box
-    const fadeLine = (i) => ease((t - 0.4 - i * 0.55) / 0.6);
+    const nLines = L.sh.lines.length + (T.speaker ? 1 : 0);
+    const step = Math.min(0.55, 3.2 / Math.max(1, nLines));       // all lines visible within ~4 s
+    const fadeLine = (i) => ease((t - 0.4 - i * step) / 0.6);
     let y = L.y0;
     roundRect(ctx, BOX.x, y, BOX.w, L.shBoxH, 28);
     ctx.fillStyle = "rgba(0,0,0,0.28)"; ctx.fill();
@@ -251,8 +278,7 @@
 
     // meaning
     if (L.mTe || L.mEn) {
-      const n = sh.lines.length + (T.speaker ? 1 : 0);
-      const a = ease((t - 0.6 - n * 0.55) / 0.8);
+      const a = ease((t - 0.6 - nLines * step) / 0.8);
       ctx.globalAlpha = a;
       drawLotus(ctx, 540, y + 62, 1, th.accent, 0.95 * a);
       ctx.globalAlpha = a;
@@ -268,6 +294,24 @@
       if (L.mTe && L.mEn) y += 24;
       if (L.mEn) block(L.mEn, L.mTe ? "rgba(255,240,220,0.9)" : "#ffffff");
       ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+    }
+
+    // song strip: label, song name and 24 bars that move with the music
+    if (st.song) {
+      const y0 = SONG_TOP;
+      ctx.fillStyle = `rgba(${th.glow},0.4)`; ctx.fillRect(200, y0, 680, 2);
+      const n = 24, bw = 10, gap = 8, x0 = 540 - (n * (bw + gap) - gap) / 2;
+      for (let i = 0; i < n; i++) {
+        const v = st.bars ? st.bars[i] : 0.25 + 0.55 * Math.abs(Math.sin(t * 3.2 + i * 0.45));
+        const h = 8 + v * 66;
+        ctx.fillStyle = th.accent; roundRect(ctx, x0 + i * (bw + gap), y0 + 52 - h / 2, bw, h, 4); ctx.fill();
+      }
+      ctx.textAlign = "center";
+      ctx.font = T.isEn ? FONTS.en(26, 500) : FONTS.teSans(26, 600); ctx.fillStyle = "rgba(255,255,255,0.7)";
+      ctx.fillText(T.isEn ? "🎵 Song" : "🎵 భక్తి గీతం", 540, y0 + 122);
+      let ss = 42; ctx.font = FONTS.teSans(ss, 700);
+      while (ctx.measureText(st.song).width > 900 && ss > 24) { ss -= 2; ctx.font = FONTS.teSans(ss, 700); }
+      ctx.fillStyle = th.gold; ctx.fillText(st.song, 540, y0 + 176);
     }
 
     // brand zone
@@ -300,9 +344,9 @@
     if (b.cta) { fitLine(b.cta, (s) => FONTS.teSans(s, 600), 34, 22); ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.fillText(b.cta, tx, by); }
 
     ctx.textAlign = "center"; ctx.font = FONTS.en(22, 500); ctx.fillStyle = "rgba(255,255,255,0.45)";
-    ctx.fillText(`Bhagavad Gita ${st.sh.c}.${st.sh.v}`, 540, H - 62);
+    ctx.fillText(st.custom ? (st.custom.ref || "") : `Bhagavad Gita ${st.sh.c}.${st.sh.v}`, 540, H - 62);
     ctx.restore();
   }
 
-  window.GitaRenderer = { W, H, THEMES, FONTS, layout, draw, fit, wrap, texts, BOX };
+  window.GitaRenderer = { W, H, THEMES, FONTS, layout, draw, fit, wrap, texts, BOX, SONG_TOP };
 })();

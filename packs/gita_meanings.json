@@ -1,97 +1,622 @@
 {
-  "note": "Simple meanings written for this site (not copied from any published translation). STATUS: draft - to be checked by a knowledgeable person before wide use.",
-  "chapters": {
-    "1":  {"te": "అర్జున విషాద యోగము", "en": "Arjuna's Grief"},
-    "2":  {"te": "సాంఖ్య యోగము", "en": "The Yoga of Knowledge"},
-    "3":  {"te": "కర్మ యోగము", "en": "The Yoga of Action"},
-    "4":  {"te": "జ్ఞాన కర్మ సన్న్యాస యోగము", "en": "Knowledge and Action"},
-    "5":  {"te": "కర్మ సన్న్యాస యోగము", "en": "Renunciation of Action"},
-    "6":  {"te": "ఆత్మ సంయమ యోగము", "en": "The Yoga of Meditation"},
-    "7":  {"te": "జ్ఞాన విజ్ఞాన యోగము", "en": "Knowledge and Wisdom"},
-    "8":  {"te": "అక్షర పరబ్రహ్మ యోగము", "en": "The Imperishable Brahman"},
-    "9":  {"te": "రాజవిద్యా రాజగుహ్య యోగము", "en": "The Royal Secret"},
-    "10": {"te": "విభూతి యోగము", "en": "Divine Glories"},
-    "11": {"te": "విశ్వరూప సందర్శన యోగము", "en": "Vision of the Universal Form"},
-    "12": {"te": "భక్తి యోగము", "en": "The Yoga of Devotion"},
-    "13": {"te": "క్షేత్ర క్షేత్రజ్ఞ విభాగ యోగము", "en": "The Field and its Knower"},
-    "14": {"te": "గుణత్రయ విభాగ యోగము", "en": "The Three Gunas"},
-    "15": {"te": "పురుషోత్తమ యోగము", "en": "The Supreme Person"},
-    "16": {"te": "దైవాసుర సంపద్విభాగ యోగము", "en": "Divine and Demonic Natures"},
-    "17": {"te": "శ్రద్ధాత్రయ విభాగ యోగము", "en": "The Three Kinds of Faith"},
-    "18": {"te": "మోక్ష సన్న్యాస యోగము", "en": "Liberation through Renunciation"}
+ "note": "Simple meanings written for this site (not copied from any published translation). STATUS: draft - to be checked by a knowledgeable person before wide use.",
+ "chapters": {
+  "1": {
+   "te": "అర్జున విషాద యోగము",
+   "en": "Arjuna's Grief"
   },
-  "topics": {
-    "karma":    {"te": "కర్మ", "en": "Work"},
-    "peace":    {"te": "మనశ్శాంతి", "en": "Peace of mind"},
-    "mind":     {"te": "మనసు అదుపు", "en": "Mind control"},
-    "anger":    {"te": "కోపం", "en": "Anger"},
-    "courage":  {"te": "ధైర్యం", "en": "Courage"},
-    "soul":     {"te": "ఆత్మ", "en": "The Soul"},
-    "grief":    {"te": "దుఃఖం", "en": "Grief"},
-    "devotion": {"te": "భక్తి", "en": "Devotion"},
-    "faith":    {"te": "విశ్వాసం", "en": "Faith"},
-    "students": {"te": "విద్యార్థులకు", "en": "For students"},
-    "duty":     {"te": "కర్తవ్యం", "en": "Duty"},
-    "balance":  {"te": "సమత్వం", "en": "Balance"}
+  "2": {
+   "te": "సాంఖ్య యోగము",
+   "en": "The Yoga of Knowledge"
   },
-  "meanings": {
-    "2.3":  {"t": ["courage"], "te": "బలహీనతకు లొంగిపోకు. ఇది నీకు తగదు. ఈ చిన్న మనోదౌర్బల్యాన్ని వదిలి లేచి నిలబడు.", "en": "Do not give in to weakness; it does not suit you. Cast off this small faint-heartedness and stand up."},
-    "2.7":  {"t": ["courage", "faith"], "te": "నా మనసు అయోమయంలో ఉంది. నాకు ఏది మంచిదో నిశ్చయంగా చెప్పు. నేను నీ శిష్యుడిని, నిన్నే శరణు కోరుతున్నాను.", "en": "My mind is confused about what is right. Tell me clearly what is best for me. I am your disciple; I seek refuge in you."},
-    "2.11": {"t": ["grief"], "te": "దుఃఖించకూడని వారి కోసం నువ్వు దుఃఖిస్తున్నావు. జ్ఞానులు బ్రతికి ఉన్నవారి గురించి గానీ, పోయినవారి గురించి గానీ దుఃఖించరు.", "en": "You grieve for those who should not be grieved for. The wise grieve neither for the living nor for the dead."},
-    "2.13": {"t": ["soul"], "te": "ఈ శరీరంలో బాల్యం, యౌవనం, వృద్ధాప్యం వచ్చినట్లే, ఆత్మ మరో శరీరాన్ని పొందుతుంది. ధీరుడు దీనికి కలత చెందడు.", "en": "Just as the soul passes through childhood, youth and old age in this body, it passes into another body. The wise are not shaken by this."},
-    "2.14": {"t": ["balance", "students"], "te": "సుఖదుఃఖాలు, చలి వేడి వస్తూ పోతూ ఉంటాయి; అవి శాశ్వతం కావు. వాటిని ఓర్పుతో భరించు.", "en": "Pleasure and pain, heat and cold, come and go; they do not last. Bear them with patience."},
-    "2.20": {"t": ["soul"], "te": "ఆత్మకు పుట్టుక లేదు, మరణం లేదు. అది నిత్యమైనది, శాశ్వతమైనది. శరీరం నశించినా ఆత్మ నశించదు.", "en": "The soul is never born and never dies. It is eternal and everlasting. It is not destroyed when the body is destroyed."},
-    "2.22": {"t": ["soul", "grief"], "te": "మనిషి పాత బట్టలు విడిచి కొత్తవి ధరించినట్లే, ఆత్మ పాత శరీరాన్ని విడిచి కొత్త శరీరాన్ని పొందుతుంది.", "en": "As a person throws away old clothes and puts on new ones, the soul leaves a worn-out body and takes a new one."},
-    "2.23": {"t": ["soul"], "te": "ఆత్మను ఆయుధాలు నరకలేవు, అగ్ని కాల్చలేదు, నీరు తడపలేదు, గాలి ఎండబెట్టలేదు.", "en": "Weapons cannot cut the soul, fire cannot burn it, water cannot wet it, and wind cannot dry it."},
-    "2.27": {"t": ["grief"], "te": "పుట్టినవారికి మరణం తప్పదు, మరణించినవారికి పుట్టుక తప్పదు. తప్పించుకోలేని దాని కోసం దుఃఖించకు.", "en": "Death is certain for the one who is born, and birth for the one who dies. Do not grieve over what cannot be avoided."},
-    "2.38": {"t": ["balance", "duty"], "te": "సుఖదుఃఖాలను, లాభనష్టాలను, జయాపజయాలను సమానంగా భావించి నీ కర్తవ్యం చేయి. అప్పుడు నీకు పాపం అంటదు.", "en": "Treat pleasure and pain, gain and loss, victory and defeat alike, and do your duty. Then no sin will touch you."},
-    "2.47": {"t": ["karma", "students"], "te": "నీ పని చేయడం మీదే నీకు అధికారం, దాని ఫలితం మీద కాదు. ఫలితం కోసమే పని చేయకు; అలాగని పని మానేయకు.", "en": "You have a right to your work, but never to its results. Do not work only for the reward, and do not give up working either."},
-    "2.48": {"t": ["balance", "karma"], "te": "ఆసక్తిని వదిలి, విజయం అపజయం రెండింటినీ సమానంగా చూస్తూ పని చేయి. ఈ సమత్వమే యోగం.", "en": "Give up attachment and work with an equal mind in success and failure. This evenness of mind is called yoga."},
-    "2.50": {"t": ["karma", "students"], "te": "సమబుద్ధి కలవాడు మంచి చెడుల బంధం నుండి విడుదల పొందుతాడు. కాబట్టి యోగంలో నిలువు. పనిలో నైపుణ్యమే యోగం.", "en": "One with a balanced mind is freed from both good and bad results. So hold on to yoga. Yoga is skill in action."},
-    "2.56": {"t": ["peace", "balance"], "te": "దుఃఖంలో కలత చెందనివాడు, సుఖం కోసం ఆరాటపడనివాడు, ఆసక్తి, భయం, కోపం లేనివాడే స్థిరబుద్ధి కలిగిన ముని.", "en": "One who is not shaken by sorrow, does not crave pleasure, and is free from attachment, fear and anger is a sage of steady mind."},
-    "2.62": {"t": ["anger", "mind"], "te": "విషయాల గురించే ఆలోచిస్తూ ఉంటే వాటిపై ఆసక్తి పుడుతుంది. ఆసక్తి నుండి కోరిక, కోరిక నుండి కోపం పుడతాయి.", "en": "When a person keeps thinking about objects, attachment to them grows. From attachment comes desire, and from desire comes anger."},
-    "2.63": {"t": ["anger", "mind"], "te": "కోపం వల్ల మోహం, మోహం వల్ల జ్ఞాపకశక్తి భ్రమ, దాని వల్ల బుద్ధి నాశనం కలుగుతుంది. బుద్ధి నశిస్తే మనిషి పతనమవుతాడు.", "en": "Anger leads to confusion, confusion to loss of memory, and loss of memory to the ruin of judgement. When judgement is lost, a person falls."},
-    "2.70": {"t": ["peace"], "te": "ఎన్ని నదులు చేరినా సముద్రం కదలకుండా ఉన్నట్లే, కోరికలు వచ్చినా చలించనివాడే శాంతిని పొందుతాడు; కోరికల వెంట పరుగెత్తేవాడు కాదు.", "en": "As the ocean stays still though rivers keep flowing in, one who is not moved by desires finds peace, not one who runs after them."},
-    "2.71": {"t": ["peace"], "te": "కోరికలన్నీ వదిలి, ఆశ లేకుండా, 'నాది', 'నేను' అనే అహంకారం లేకుండా జీవించేవాడు శాంతిని పొందుతాడు.", "en": "One who gives up all desires and lives free from longing, without the sense of 'I' and 'mine', attains peace."},
-    "3.8":  {"t": ["duty", "karma"], "te": "నీకు నిర్ణయించిన కర్తవ్యం చేయి. పని చేయకపోవడం కంటే పని చేయడం మేలు. పని లేకుండా శరీర పోషణ కూడా జరగదు.", "en": "Do the duty that is yours. Action is better than inaction. Without action, even your body cannot be maintained."},
-    "3.19": {"t": ["karma"], "te": "కాబట్టి ఆసక్తి లేకుండా చేయవలసిన పనిని ఎల్లప్పుడూ చేయి. ఆసక్తి లేకుండా పని చేసేవాడు పరమాత్మను చేరుకుంటాడు.", "en": "So always do the work that has to be done, without attachment. By working without attachment, one reaches the Supreme."},
-    "3.21": {"t": ["duty"], "te": "గొప్పవారు ఏది చేస్తే ఇతరులు అదే చేస్తారు. వారు చూపిన మార్గాన్నే లోకం అనుసరిస్తుంది.", "en": "Whatever a great person does, others follow. The world follows the example that person sets."},
-    "3.27": {"t": ["mind"], "te": "అన్ని పనులు ప్రకృతి గుణాల వల్లే జరుగుతున్నాయి. అహంకారంతో భ్రమపడినవాడు 'నేనే చేస్తున్నాను' అనుకుంటాడు.", "en": "All actions are done by the qualities of nature. One confused by ego thinks, 'I am the doer.'"},
-    "3.35": {"t": ["duty"], "te": "ఇతరుల ధర్మాన్ని బాగా చేయడం కంటే, లోపాలున్నా నీ స్వధర్మాన్ని పాటించడమే మేలు. పరధర్మం భయంతో కూడినది.", "en": "It is better to follow your own duty, even imperfectly, than to do another's duty well. Another's path is full of fear."},
-    "3.37": {"t": ["anger"], "te": "ఈ కోరికే, ఈ కోపమే రజోగుణం నుండి పుడుతుంది. ఇది ఎంత ఇచ్చినా తృప్తి చెందదు. దీనినే నీ శత్రువుగా తెలుసుకో.", "en": "It is desire, it is anger, born of restlessness. It is never satisfied. Know it to be the enemy here."},
-    "4.7":  {"t": ["faith"], "te": "ఎప్పుడెప్పుడు ధర్మానికి హాని కలిగి, అధర్మం పెరుగుతుందో, అప్పుడప్పుడు నేను అవతరిస్తాను.", "en": "Whenever righteousness declines and unrighteousness rises, I come forth."},
-    "4.8":  {"t": ["faith"], "te": "సజ్జనులను రక్షించడానికి, దుర్మార్గులను నాశనం చేయడానికి, ధర్మాన్ని స్థాపించడానికి నేను ప్రతి యుగంలోనూ అవతరిస్తాను.", "en": "To protect the good, to destroy the wicked and to re-establish righteousness, I come in every age."},
-    "4.11": {"t": ["devotion"], "te": "ఎవరు నన్ను ఏ విధంగా ఆశ్రయిస్తారో, వారిని నేను అదే విధంగా అనుగ్రహిస్తాను. మనుషులందరూ అన్ని విధాలా నా మార్గాన్నే అనుసరిస్తారు.", "en": "As people come to me, so I receive them. In every way, all people follow my path."},
-    "4.18": {"t": ["karma"], "te": "పనిలో పని లేనితనాన్ని, పని లేనితనంలో పనిని చూడగలవాడే మనుషులలో జ్ఞాని. అతడే యోగి.", "en": "One who sees inaction in action and action in inaction is wise among people. Such a person is a true yogi."},
-    "4.38": {"t": ["students"], "te": "ఈ లోకంలో జ్ఞానంతో సమానమైన పవిత్రమైనది ఏదీ లేదు. యోగంలో సిద్ధి పొందినవాడు కాలక్రమంలో దానిని తనలోనే పొందుతాడు.", "en": "Nothing in this world purifies like knowledge. One perfected in yoga finds it within, in due time."},
-    "4.39": {"t": ["students", "faith"], "te": "శ్రద్ధ ఉన్నవాడు, ఇంద్రియాలను జయించినవాడు జ్ఞానాన్ని పొందుతాడు. జ్ఞానం పొందిన వెంటనే పరమ శాంతిని పొందుతాడు.", "en": "One with faith, devoted and in control of the senses, gains knowledge. Having gained it, one soon finds supreme peace."},
-    "4.40": {"t": ["faith"], "te": "అజ్ఞాని, శ్రద్ధ లేనివాడు, సందేహించేవాడు నశిస్తాడు. సందేహించేవాడికి ఈ లోకమూ లేదు, పరలోకమూ లేదు, సుఖమూ లేదు.", "en": "The ignorant, the faithless and the doubter are lost. For the doubter there is neither this world, nor the next, nor happiness."},
-    "5.10": {"t": ["karma", "devotion"], "te": "ఆసక్తిని వదిలి, పనులన్నీ భగవంతునికి అర్పించి చేసేవాడికి, తామరాకుకు నీరు అంటనట్లు పాపం అంటదు.", "en": "One who works without attachment, offering all actions to God, is not touched by sin, just as a lotus leaf is not wet by water."},
-    "6.5":  {"t": ["mind", "students"], "te": "నిన్ను నువ్వే ఉద్ధరించుకో, నిన్ను నువ్వు దిగజార్చుకోకు. మనసే మనకు మిత్రుడు, మనసే మనకు శత్రువు.", "en": "Lift yourself up by your own effort; do not pull yourself down. Your mind is your friend, and your mind is your enemy."},
-    "6.6":  {"t": ["mind"], "te": "మనసును జయించినవాడికి మనసే మిత్రుడు. మనసును జయించనివాడికి అదే శత్రువులా ప్రవర్తిస్తుంది.", "en": "For one who has conquered the mind, the mind is a friend. For one who has not, the mind behaves like an enemy."},
-    "6.17": {"t": ["students", "balance"], "te": "తినడంలో, ఆటపాటల్లో, పనిలో, నిద్రలో, మేల్కొనడంలో మితంగా ఉండేవారికి యోగం దుఃఖాన్ని పోగొడుతుంది.", "en": "For one who is moderate in eating, recreation, work, sleep and waking, yoga removes all sorrow."},
-    "6.26": {"t": ["mind", "students"], "te": "చంచలమైన మనసు ఎక్కడెక్కడికి పరుగెడుతుందో, అక్కడి నుండి దానిని వెనక్కి తెచ్చి నీ ఆధీనంలో ఉంచుకో.", "en": "Wherever the restless mind wanders, bring it back and place it under your control."},
-    "6.35": {"t": ["mind", "students"], "te": "మనసు చంచలమైనది, అదుపు చేయడం కష్టం అనేది నిజమే. కానీ అభ్యాసం, వైరాగ్యం ద్వారా దానిని అదుపు చేయవచ్చు.", "en": "No doubt the mind is restless and hard to control. But it can be controlled by practice and detachment."},
-    "6.40": {"t": ["faith", "courage"], "te": "మంచి చేసేవాడికి ఈ లోకంలో గానీ, పరలోకంలో గానీ నాశనం లేదు. మంచి చేసేవాడు ఎప్పుడూ దుర్గతి పొందడు.", "en": "One who does good is never destroyed, in this world or the next. A doer of good never comes to a bad end."},
-    "8.7":  {"t": ["devotion", "duty"], "te": "కాబట్టి అన్ని సమయాల్లో నన్ను స్మరిస్తూ నీ కర్తవ్యం చేయి. మనసు, బుద్ధి నాపై నిలిపితే నువ్వు నన్నే చేరుకుంటావు.", "en": "So remember me at all times and do your duty. With mind and intellect fixed on me, you will surely come to me."},
-    "9.22": {"t": ["devotion", "faith"], "te": "ఇతర ఆలోచనలు లేకుండా నన్నే ధ్యానిస్తూ ఆరాధించేవారి యోగక్షేమాలను నేనే చూసుకుంటాను.", "en": "Those who worship me, thinking of nothing else, I take care of: I bring what they lack and protect what they have."},
-    "9.26": {"t": ["devotion"], "te": "భక్తితో ఎవరు నాకు ఒక ఆకు, ఒక పువ్వు, ఒక పండు లేదా కొంచెం నీరు సమర్పించినా, ప్రేమతో ఇచ్చిన దానిని నేను స్వీకరిస్తాను.", "en": "Whoever offers me a leaf, a flower, a fruit or a little water with devotion, I accept that loving offering."},
-    "9.27": {"t": ["devotion", "karma"], "te": "నువ్వు ఏది చేసినా, ఏది తిన్నా, ఏది హోమం చేసినా, ఏది దానం చేసినా, ఏ తపస్సు చేసినా దానిని నాకు అర్పణగా చేయి.", "en": "Whatever you do, whatever you eat, whatever you offer, whatever you give, whatever discipline you keep, do it as an offering to me."},
-    "9.34": {"t": ["devotion"], "te": "నీ మనసు నాపై నిలుపు, నా భక్తుడివి కా, నన్ను పూజించు, నాకు నమస్కరించు. ఇలా నన్నే లక్ష్యంగా చేసుకుంటే నన్నే చేరుకుంటావు.", "en": "Fix your mind on me, be devoted to me, worship me and bow to me. With me as your goal, you will come to me."},
-    "10.8": {"t": ["faith"], "te": "అన్నిటికీ మూలం నేనే, అన్నీ నా నుండే నడుస్తున్నాయి. ఇది తెలుసుకున్న జ్ఞానులు భక్తి భావంతో నన్ను ఆరాధిస్తారు.", "en": "I am the source of all; everything comes from me. Knowing this, the wise worship me with devotion."},
-    "10.20": {"t": ["soul", "faith"], "te": "అన్ని ప్రాణుల హృదయాలలో ఉన్న ఆత్మను నేనే. అన్ని ప్రాణుల ఆది, మధ్య, అంతం కూడా నేనే.", "en": "I am the Self in the heart of every being. I am the beginning, the middle and the end of all beings."},
-    "11.33": {"t": ["courage", "duty"], "te": "కాబట్టి లే, కీర్తిని పొందు. వారిని నేను ఇదివరకే సంహరించాను; నువ్వు కేవలం నిమిత్తమాత్రుడివి కా.", "en": "So arise and win glory. They have already been slain by me; you are only the instrument."},
-    "12.13": {"t": ["devotion", "peace"], "te": "ఏ ప్రాణినీ ద్వేషించనివాడు, అందరితో స్నేహంగా, దయగా ఉండేవాడు, 'నాది', 'నేను' అనే అహంకారం లేనివాడు, సుఖదుఃఖాలలో సమంగా ఉండి క్షమించేవాడు నాకు ప్రియుడు.", "en": "One who hates no being, who is friendly and kind to all, free from 'I' and 'mine', equal in joy and sorrow, and forgiving, is dear to me."},
-    "12.15": {"t": ["peace"], "te": "ఎవరి వల్ల లోకం కలత చెందదో, లోకం వల్ల ఎవరు కలత చెందరో, ఆనందం, అసూయ, భయం, ఆందోళన లేనివారు నాకు ప్రియులు.", "en": "One who does not disturb the world and is not disturbed by it, who is free from excitement, envy, fear and worry, is dear to me."},
-    "15.7": {"t": ["soul"], "te": "జీవలోకంలో ఉన్న ప్రతి జీవాత్మ నా శాశ్వతమైన అంశమే.", "en": "Every living soul in this world is an eternal part of me."},
-    "15.15": {"t": ["faith"], "te": "అందరి హృదయాలలో నేనే ఉన్నాను. జ్ఞాపకం, జ్ఞానం, మరపు నా నుండే వస్తాయి. వేదాలన్నిటి ద్వారా తెలుసుకోవలసినవాడిని నేనే.", "en": "I dwell in the hearts of all. Memory, knowledge and forgetting come from me. I am the one to be known through all the Vedas."},
-    "16.21": {"t": ["anger"], "te": "కామం, క్రోధం, లోభం — ఈ మూడు మనిషిని నాశనం చేసే నరకానికి ద్వారాలు. కాబట్టి ఈ మూడింటినీ వదిలిపెట్టాలి.", "en": "Lust, anger and greed are the three gates to hell that ruin a person. So one must give up these three."},
-    "17.15": {"t": ["students"], "te": "ఇతరులను బాధించని, సత్యమైన, ప్రియమైన, మేలు చేసే మాటలు మాట్లాడటం, సద్గ్రంథాలు చదవడం — ఇదే వాక్కు తపస్సు.", "en": "Speaking words that do not hurt, that are true, kind and helpful, and regular study of good books: this is discipline of speech."},
-    "17.20": {"t": ["duty"], "te": "ఇవ్వడం నా కర్తవ్యం అని భావించి, తిరిగి ఏమీ ఆశించకుండా, తగిన సమయంలో, తగిన చోట, తగిన వ్యక్తికి ఇచ్చే దానమే సాత్విక దానం.", "en": "A gift given as a duty, expecting nothing back, at the right time and place to a worthy person, is a pure gift."},
-    "18.46": {"t": ["karma", "devotion"], "te": "ఎవరి నుండి ప్రాణులన్నీ పుట్టాయో, ఎవరు ఈ జగత్తంతా వ్యాపించి ఉన్నారో, ఆ భగవంతుని తన పని ద్వారా పూజించి మనిషి సిద్ధిని పొందుతాడు.", "en": "By worshipping, through one's own work, the One from whom all beings come and who fills this whole world, a person attains perfection."},
-    "18.48": {"t": ["duty", "karma"], "te": "లోపాలు ఉన్నా సహజంగా వచ్చిన నీ పనిని వదలకు. పొగ అగ్నిని కప్పినట్లే, ప్రతి పనిలోనూ ఏదో ఒక లోపం ఉంటుంది.", "en": "Do not give up the work natural to you, even if it has faults. Every effort has some fault, as fire is covered by smoke."},
-    "18.65": {"t": ["devotion"], "te": "నీ మనసు నాపై నిలుపు, నా భక్తుడివి కా, నన్ను పూజించు, నాకు నమస్కరించు. నువ్వు నన్నే చేరుకుంటావు. నువ్వు నాకు ప్రియుడివి, ఇది నా సత్య వాగ్దానం.", "en": "Fix your mind on me, be devoted to me, worship me and bow to me. You will come to me; this I truly promise you, for you are dear to me."},
-    "18.66": {"t": ["faith", "devotion"], "te": "అన్ని ధర్మాలను వదిలి నన్ను మాత్రమే శరణు పొందు. నిన్ను అన్ని పాపాల నుండి నేను విముక్తుడిని చేస్తాను. దుఃఖించకు.", "en": "Leave aside all other duties and take refuge in me alone. I will free you from all sins. Do not grieve."},
-    "18.78": {"t": ["faith", "courage"], "te": "యోగేశ్వరుడైన శ్రీకృష్ణుడు, ధనుర్ధారి అయిన అర్జునుడు ఎక్కడ ఉంటారో, అక్కడే సంపద, విజయం, ఐశ్వర్యం, స్థిరమైన నీతి ఉంటాయని నా నమ్మకం.", "en": "Wherever there is Krishna, the lord of yoga, and Arjuna, the archer, there will surely be fortune, victory, prosperity and justice. This is my belief."}
+  "3": {
+   "te": "కర్మ యోగము",
+   "en": "The Yoga of Action"
+  },
+  "4": {
+   "te": "జ్ఞాన కర్మ సన్న్యాస యోగము",
+   "en": "Knowledge and Action"
+  },
+  "5": {
+   "te": "కర్మ సన్న్యాస యోగము",
+   "en": "Renunciation of Action"
+  },
+  "6": {
+   "te": "ఆత్మ సంయమ యోగము",
+   "en": "The Yoga of Meditation"
+  },
+  "7": {
+   "te": "జ్ఞాన విజ్ఞాన యోగము",
+   "en": "Knowledge and Wisdom"
+  },
+  "8": {
+   "te": "అక్షర పరబ్రహ్మ యోగము",
+   "en": "The Imperishable Brahman"
+  },
+  "9": {
+   "te": "రాజవిద్యా రాజగుహ్య యోగము",
+   "en": "The Royal Secret"
+  },
+  "10": {
+   "te": "విభూతి యోగము",
+   "en": "Divine Glories"
+  },
+  "11": {
+   "te": "విశ్వరూప సందర్శన యోగము",
+   "en": "Vision of the Universal Form"
+  },
+  "12": {
+   "te": "భక్తి యోగము",
+   "en": "The Yoga of Devotion"
+  },
+  "13": {
+   "te": "క్షేత్ర క్షేత్రజ్ఞ విభాగ యోగము",
+   "en": "The Field and its Knower"
+  },
+  "14": {
+   "te": "గుణత్రయ విభాగ యోగము",
+   "en": "The Three Gunas"
+  },
+  "15": {
+   "te": "పురుషోత్తమ యోగము",
+   "en": "The Supreme Person"
+  },
+  "16": {
+   "te": "దైవాసుర సంపద్విభాగ యోగము",
+   "en": "Divine and Demonic Natures"
+  },
+  "17": {
+   "te": "శ్రద్ధాత్రయ విభాగ యోగము",
+   "en": "The Three Kinds of Faith"
+  },
+  "18": {
+   "te": "మోక్ష సన్న్యాస యోగము",
+   "en": "Liberation through Renunciation"
   }
+ },
+ "topics": {
+  "karma": {
+   "te": "కర్మ",
+   "en": "Work"
+  },
+  "peace": {
+   "te": "మనశ్శాంతి",
+   "en": "Peace of mind"
+  },
+  "mind": {
+   "te": "మనసు అదుపు",
+   "en": "Mind control"
+  },
+  "anger": {
+   "te": "కోపం",
+   "en": "Anger"
+  },
+  "courage": {
+   "te": "ధైర్యం",
+   "en": "Courage"
+  },
+  "soul": {
+   "te": "ఆత్మ",
+   "en": "The Soul"
+  },
+  "grief": {
+   "te": "దుఃఖం",
+   "en": "Grief"
+  },
+  "devotion": {
+   "te": "భక్తి",
+   "en": "Devotion"
+  },
+  "faith": {
+   "te": "విశ్వాసం",
+   "en": "Faith"
+  },
+  "students": {
+   "te": "విద్యార్థులకు",
+   "en": "For students"
+  },
+  "duty": {
+   "te": "కర్తవ్యం",
+   "en": "Duty"
+  },
+  "balance": {
+   "te": "సమత్వం",
+   "en": "Balance"
+  }
+ },
+ "meanings": {
+  "2.3": {
+   "t": [
+    "courage"
+   ],
+   "te": "బలహీనతకు లొంగిపోకు. ఇది నీకు తగదు. ఈ చిన్న మనోదౌర్బల్యాన్ని వదిలి లేచి నిలబడు.",
+   "en": "Do not give in to weakness; it does not suit you. Cast off this small faint-heartedness and stand up."
+  },
+  "2.7": {
+   "t": [
+    "courage",
+    "faith"
+   ],
+   "te": "నా మనసు అయోమయంలో ఉంది. నాకు ఏది మంచిదో నిశ్చయంగా చెప్పు. నేను నీ శిష్యుడిని, నిన్నే శరణు కోరుతున్నాను.",
+   "en": "My mind is confused about what is right. Tell me clearly what is best for me. I am your disciple; I seek refuge in you."
+  },
+  "2.11": {
+   "t": [
+    "grief"
+   ],
+   "te": "దుఃఖించకూడని వారి కోసం నువ్వు దుఃఖిస్తున్నావు. జ్ఞానులు బ్రతికి ఉన్నవారి గురించి గానీ, పోయినవారి గురించి గానీ దుఃఖించరు.",
+   "en": "You grieve for those who should not be grieved for. The wise grieve neither for the living nor for the dead."
+  },
+  "2.13": {
+   "t": [
+    "soul"
+   ],
+   "te": "ఈ శరీరంలో బాల్యం, యౌవనం, వృద్ధాప్యం వచ్చినట్లే, ఆత్మ మరో శరీరాన్ని పొందుతుంది. ధీరుడు దీనికి కలత చెందడు.",
+   "en": "Just as the soul passes through childhood, youth and old age in this body, it passes into another body. The wise are not shaken by this."
+  },
+  "2.14": {
+   "t": [
+    "balance",
+    "students"
+   ],
+   "te": "సుఖదుఃఖాలు, చలి వేడి వస్తూ పోతూ ఉంటాయి; అవి శాశ్వతం కావు. వాటిని ఓర్పుతో భరించు.",
+   "en": "Pleasure and pain, heat and cold, come and go; they do not last. Bear them with patience."
+  },
+  "2.20": {
+   "t": [
+    "soul"
+   ],
+   "te": "ఆత్మకు పుట్టుక లేదు, మరణం లేదు. అది నిత్యమైనది, శాశ్వతమైనది. శరీరం నశించినా ఆత్మ నశించదు.",
+   "en": "The soul is never born and never dies. It is eternal and everlasting. It is not destroyed when the body is destroyed."
+  },
+  "2.22": {
+   "t": [
+    "soul",
+    "grief"
+   ],
+   "te": "మనిషి పాత బట్టలు విడిచి కొత్తవి ధరించినట్లే, ఆత్మ పాత శరీరాన్ని విడిచి కొత్త శరీరాన్ని పొందుతుంది.",
+   "en": "As a person throws away old clothes and puts on new ones, the soul leaves a worn-out body and takes a new one."
+  },
+  "2.23": {
+   "t": [
+    "soul"
+   ],
+   "te": "ఆత్మను ఆయుధాలు నరకలేవు, అగ్ని కాల్చలేదు, నీరు తడపలేదు, గాలి ఎండబెట్టలేదు.",
+   "en": "Weapons cannot cut the soul, fire cannot burn it, water cannot wet it, and wind cannot dry it."
+  },
+  "2.27": {
+   "t": [
+    "grief"
+   ],
+   "te": "పుట్టినవారికి మరణం తప్పదు, మరణించినవారికి పుట్టుక తప్పదు. తప్పించుకోలేని దాని కోసం దుఃఖించకు.",
+   "en": "Death is certain for the one who is born, and birth for the one who dies. Do not grieve over what cannot be avoided."
+  },
+  "2.38": {
+   "t": [
+    "balance",
+    "duty"
+   ],
+   "te": "సుఖదుఃఖాలను, లాభనష్టాలను, జయాపజయాలను సమానంగా భావించి నీ కర్తవ్యం చేయి. అప్పుడు నీకు పాపం అంటదు.",
+   "en": "Treat pleasure and pain, gain and loss, victory and defeat alike, and do your duty. Then no sin will touch you."
+  },
+  "2.47": {
+   "t": [
+    "karma",
+    "students"
+   ],
+   "te": "నీ పని చేయడం మీదే నీకు అధికారం, దాని ఫలితం మీద కాదు. ఫలితం కోసమే పని చేయకు; అలాగని పని మానేయకు.",
+   "en": "You have a right to your work, but never to its results. Do not work only for the reward, and do not give up working either."
+  },
+  "2.48": {
+   "t": [
+    "balance",
+    "karma"
+   ],
+   "te": "ఆసక్తిని వదిలి, విజయం అపజయం రెండింటినీ సమానంగా చూస్తూ పని చేయి. ఈ సమత్వమే యోగం.",
+   "en": "Give up attachment and work with an equal mind in success and failure. This evenness of mind is called yoga."
+  },
+  "2.50": {
+   "t": [
+    "karma",
+    "students"
+   ],
+   "te": "సమబుద్ధి కలవాడు మంచి చెడుల బంధం నుండి విడుదల పొందుతాడు. కాబట్టి యోగంలో నిలువు. పనిలో నైపుణ్యమే యోగం.",
+   "en": "One with a balanced mind is freed from both good and bad results. So hold on to yoga. Yoga is skill in action."
+  },
+  "2.56": {
+   "t": [
+    "peace",
+    "balance"
+   ],
+   "te": "దుఃఖంలో కలత చెందనివాడు, సుఖం కోసం ఆరాటపడనివాడు, ఆసక్తి, భయం, కోపం లేనివాడే స్థిరబుద్ధి కలిగిన ముని.",
+   "en": "One who is not shaken by sorrow, does not crave pleasure, and is free from attachment, fear and anger is a sage of steady mind."
+  },
+  "2.62": {
+   "t": [
+    "anger",
+    "mind"
+   ],
+   "te": "విషయాల గురించే ఆలోచిస్తూ ఉంటే వాటిపై ఆసక్తి పుడుతుంది. ఆసక్తి నుండి కోరిక, కోరిక నుండి కోపం పుడతాయి.",
+   "en": "When a person keeps thinking about objects, attachment to them grows. From attachment comes desire, and from desire comes anger."
+  },
+  "2.63": {
+   "t": [
+    "anger",
+    "mind"
+   ],
+   "te": "కోపం వల్ల మోహం, మోహం వల్ల జ్ఞాపకశక్తి భ్రమ, దాని వల్ల బుద్ధి నాశనం కలుగుతుంది. బుద్ధి నశిస్తే మనిషి పతనమవుతాడు.",
+   "en": "Anger leads to confusion, confusion to loss of memory, and loss of memory to the ruin of judgement. When judgement is lost, a person falls."
+  },
+  "2.70": {
+   "t": [
+    "peace"
+   ],
+   "te": "ఎన్ని నదులు చేరినా సముద్రం కదలకుండా ఉన్నట్లే, కోరికలు వచ్చినా చలించనివాడే శాంతిని పొందుతాడు; కోరికల వెంట పరుగెత్తేవాడు కాదు.",
+   "en": "As the ocean stays still though rivers keep flowing in, one who is not moved by desires finds peace, not one who runs after them."
+  },
+  "2.71": {
+   "t": [
+    "peace"
+   ],
+   "te": "కోరికలన్నీ వదిలి, ఆశ లేకుండా, 'నాది', 'నేను' అనే అహంకారం లేకుండా జీవించేవాడు శాంతిని పొందుతాడు.",
+   "en": "One who gives up all desires and lives free from longing, without the sense of 'I' and 'mine', attains peace."
+  },
+  "3.8": {
+   "t": [
+    "duty",
+    "karma"
+   ],
+   "te": "నీకు నిర్ణయించిన కర్తవ్యం చేయి. పని చేయకపోవడం కంటే పని చేయడం మేలు. పని లేకుండా శరీర పోషణ కూడా జరగదు.",
+   "en": "Do the duty that is yours. Action is better than inaction. Without action, even your body cannot be maintained."
+  },
+  "3.19": {
+   "t": [
+    "karma"
+   ],
+   "te": "కాబట్టి ఆసక్తి లేకుండా చేయవలసిన పనిని ఎల్లప్పుడూ చేయి. ఆసక్తి లేకుండా పని చేసేవాడు పరమాత్మను చేరుకుంటాడు.",
+   "en": "So always do the work that has to be done, without attachment. By working without attachment, one reaches the Supreme."
+  },
+  "3.21": {
+   "t": [
+    "duty"
+   ],
+   "te": "గొప్పవారు ఏది చేస్తే ఇతరులు అదే చేస్తారు. వారు చూపిన మార్గాన్నే లోకం అనుసరిస్తుంది.",
+   "en": "Whatever a great person does, others follow. The world follows the example that person sets."
+  },
+  "3.27": {
+   "t": [
+    "mind"
+   ],
+   "te": "అన్ని పనులు ప్రకృతి గుణాల వల్లే జరుగుతున్నాయి. అహంకారంతో భ్రమపడినవాడు 'నేనే చేస్తున్నాను' అనుకుంటాడు.",
+   "en": "All actions are done by the qualities of nature. One confused by ego thinks, 'I am the doer.'"
+  },
+  "3.35": {
+   "t": [
+    "duty"
+   ],
+   "te": "ఇతరుల ధర్మాన్ని బాగా చేయడం కంటే, లోపాలున్నా నీ స్వధర్మాన్ని పాటించడమే మేలు. పరధర్మం భయంతో కూడినది.",
+   "en": "It is better to follow your own duty, even imperfectly, than to do another's duty well. Another's path is full of fear."
+  },
+  "3.37": {
+   "t": [
+    "anger"
+   ],
+   "te": "ఈ కోరికే, ఈ కోపమే రజోగుణం నుండి పుడుతుంది. ఇది ఎంత ఇచ్చినా తృప్తి చెందదు. దీనినే నీ శత్రువుగా తెలుసుకో.",
+   "en": "It is desire, it is anger, born of restlessness. It is never satisfied. Know it to be the enemy here."
+  },
+  "4.7": {
+   "t": [
+    "faith"
+   ],
+   "te": "ఎప్పుడెప్పుడు ధర్మానికి హాని కలిగి, అధర్మం పెరుగుతుందో, అప్పుడప్పుడు నేను అవతరిస్తాను.",
+   "en": "Whenever righteousness declines and unrighteousness rises, I come forth."
+  },
+  "4.8": {
+   "t": [
+    "faith"
+   ],
+   "te": "సజ్జనులను రక్షించడానికి, దుర్మార్గులను నాశనం చేయడానికి, ధర్మాన్ని స్థాపించడానికి నేను ప్రతి యుగంలోనూ అవతరిస్తాను.",
+   "en": "To protect the good, to destroy the wicked and to re-establish righteousness, I come in every age."
+  },
+  "4.11": {
+   "t": [
+    "devotion"
+   ],
+   "te": "ఎవరు నన్ను ఏ విధంగా ఆశ్రయిస్తారో, వారిని నేను అదే విధంగా అనుగ్రహిస్తాను. మనుషులందరూ అన్ని విధాలా నా మార్గాన్నే అనుసరిస్తారు.",
+   "en": "As people come to me, so I receive them. In every way, all people follow my path."
+  },
+  "4.18": {
+   "t": [
+    "karma"
+   ],
+   "te": "పనిలో పని లేనితనాన్ని, పని లేనితనంలో పనిని చూడగలవాడే మనుషులలో జ్ఞాని. అతడే యోగి.",
+   "en": "One who sees inaction in action and action in inaction is wise among people. Such a person is a true yogi."
+  },
+  "4.38": {
+   "t": [
+    "students"
+   ],
+   "te": "ఈ లోకంలో జ్ఞానంతో సమానమైన పవిత్రమైనది ఏదీ లేదు. యోగంలో సిద్ధి పొందినవాడు కాలక్రమంలో దానిని తనలోనే పొందుతాడు.",
+   "en": "Nothing in this world purifies like knowledge. One perfected in yoga finds it within, in due time."
+  },
+  "4.39": {
+   "t": [
+    "students",
+    "faith"
+   ],
+   "te": "శ్రద్ధ ఉన్నవాడు, ఇంద్రియాలను జయించినవాడు జ్ఞానాన్ని పొందుతాడు. జ్ఞానం పొందిన వెంటనే పరమ శాంతిని పొందుతాడు.",
+   "en": "One with faith, devoted and in control of the senses, gains knowledge. Having gained it, one soon finds supreme peace."
+  },
+  "4.40": {
+   "t": [
+    "faith"
+   ],
+   "te": "అజ్ఞాని, శ్రద్ధ లేనివాడు, సందేహించేవాడు నశిస్తాడు. సందేహించేవాడికి ఈ లోకమూ లేదు, పరలోకమూ లేదు, సుఖమూ లేదు.",
+   "en": "The ignorant, the faithless and the doubter are lost. For the doubter there is neither this world, nor the next, nor happiness."
+  },
+  "5.10": {
+   "t": [
+    "karma",
+    "devotion"
+   ],
+   "te": "ఆసక్తిని వదిలి, పనులన్నీ భగవంతునికి అర్పించి చేసేవాడికి, తామరాకుకు నీరు అంటనట్లు పాపం అంటదు.",
+   "en": "One who works without attachment, offering all actions to God, is not touched by sin, just as a lotus leaf is not wet by water."
+  },
+  "6.5": {
+   "t": [
+    "mind",
+    "students"
+   ],
+   "te": "నిన్ను నువ్వే ఉద్ధరించుకో, నిన్ను నువ్వు దిగజార్చుకోకు. మనసే మనకు మిత్రుడు, మనసే మనకు శత్రువు.",
+   "en": "Lift yourself up by your own effort; do not pull yourself down. Your mind is your friend, and your mind is your enemy."
+  },
+  "6.6": {
+   "t": [
+    "mind"
+   ],
+   "te": "మనసును జయించినవాడికి మనసే మిత్రుడు. మనసును జయించనివాడికి అదే శత్రువులా ప్రవర్తిస్తుంది.",
+   "en": "For one who has conquered the mind, the mind is a friend. For one who has not, the mind behaves like an enemy."
+  },
+  "6.17": {
+   "t": [
+    "students",
+    "balance"
+   ],
+   "te": "తినడంలో, ఆటపాటల్లో, పనిలో, నిద్రలో, మేల్కొనడంలో మితంగా ఉండేవారికి యోగం దుఃఖాన్ని పోగొడుతుంది.",
+   "en": "For one who is moderate in eating, recreation, work, sleep and waking, yoga removes all sorrow."
+  },
+  "6.26": {
+   "t": [
+    "mind",
+    "students"
+   ],
+   "te": "చంచలమైన మనసు ఎక్కడెక్కడికి పరుగెడుతుందో, అక్కడి నుండి దానిని వెనక్కి తెచ్చి నీ ఆధీనంలో ఉంచుకో.",
+   "en": "Wherever the restless mind wanders, bring it back and place it under your control."
+  },
+  "6.35": {
+   "t": [
+    "mind",
+    "students"
+   ],
+   "te": "మనసు చంచలమైనది, అదుపు చేయడం కష్టం అనేది నిజమే. కానీ అభ్యాసం, వైరాగ్యం ద్వారా దానిని అదుపు చేయవచ్చు.",
+   "en": "No doubt the mind is restless and hard to control. But it can be controlled by practice and detachment."
+  },
+  "6.40": {
+   "t": [
+    "faith",
+    "courage"
+   ],
+   "te": "మంచి చేసేవాడికి ఈ లోకంలో గానీ, పరలోకంలో గానీ నాశనం లేదు. మంచి చేసేవాడు ఎప్పుడూ దుర్గతి పొందడు.",
+   "en": "One who does good is never destroyed, in this world or the next. A doer of good never comes to a bad end."
+  },
+  "8.7": {
+   "t": [
+    "devotion",
+    "duty"
+   ],
+   "te": "కాబట్టి అన్ని సమయాల్లో నన్ను స్మరిస్తూ నీ కర్తవ్యం చేయి. మనసు, బుద్ధి నాపై నిలిపితే నువ్వు నన్నే చేరుకుంటావు.",
+   "en": "So remember me at all times and do your duty. With mind and intellect fixed on me, you will surely come to me."
+  },
+  "9.22": {
+   "t": [
+    "devotion",
+    "faith"
+   ],
+   "te": "ఇతర ఆలోచనలు లేకుండా నన్నే ధ్యానిస్తూ ఆరాధించేవారి యోగక్షేమాలను నేనే చూసుకుంటాను.",
+   "en": "Those who worship me, thinking of nothing else, I take care of: I bring what they lack and protect what they have."
+  },
+  "9.26": {
+   "t": [
+    "devotion"
+   ],
+   "te": "భక్తితో ఎవరు నాకు ఒక ఆకు, ఒక పువ్వు, ఒక పండు లేదా కొంచెం నీరు సమర్పించినా, ప్రేమతో ఇచ్చిన దానిని నేను స్వీకరిస్తాను.",
+   "en": "Whoever offers me a leaf, a flower, a fruit or a little water with devotion, I accept that loving offering."
+  },
+  "9.27": {
+   "t": [
+    "devotion",
+    "karma"
+   ],
+   "te": "నువ్వు ఏది చేసినా, ఏది తిన్నా, ఏది హోమం చేసినా, ఏది దానం చేసినా, ఏ తపస్సు చేసినా దానిని నాకు అర్పణగా చేయి.",
+   "en": "Whatever you do, whatever you eat, whatever you offer, whatever you give, whatever discipline you keep, do it as an offering to me."
+  },
+  "9.34": {
+   "t": [
+    "devotion"
+   ],
+   "te": "నీ మనసు నాపై నిలుపు, నా భక్తుడివి కా, నన్ను పూజించు, నాకు నమస్కరించు. ఇలా నన్నే లక్ష్యంగా చేసుకుంటే నన్నే చేరుకుంటావు.",
+   "en": "Fix your mind on me, be devoted to me, worship me and bow to me. With me as your goal, you will come to me."
+  },
+  "10.8": {
+   "t": [
+    "faith"
+   ],
+   "te": "అన్నిటికీ మూలం నేనే, అన్నీ నా నుండే నడుస్తున్నాయి. ఇది తెలుసుకున్న జ్ఞానులు భక్తి భావంతో నన్ను ఆరాధిస్తారు.",
+   "en": "I am the source of all; everything comes from me. Knowing this, the wise worship me with devotion."
+  },
+  "10.20": {
+   "t": [
+    "soul",
+    "faith"
+   ],
+   "te": "అన్ని ప్రాణుల హృదయాలలో ఉన్న ఆత్మను నేనే. అన్ని ప్రాణుల ఆది, మధ్య, అంతం కూడా నేనే.",
+   "en": "I am the Self in the heart of every being. I am the beginning, the middle and the end of all beings."
+  },
+  "11.33": {
+   "t": [
+    "courage",
+    "duty"
+   ],
+   "te": "కాబట్టి లే, కీర్తిని పొందు. వారిని నేను ఇదివరకే సంహరించాను; నువ్వు కేవలం నిమిత్తమాత్రుడివి కా.",
+   "en": "So arise and win glory. They have already been slain by me; you are only the instrument."
+  },
+  "12.13": {
+   "t": [
+    "devotion",
+    "peace"
+   ],
+   "te": "ఏ ప్రాణినీ ద్వేషించనివాడు, అందరితో స్నేహంగా, దయగా ఉండేవాడు, 'నాది', 'నేను' అనే అహంకారం లేనివాడు, సుఖదుఃఖాలలో సమంగా ఉండి క్షమించేవాడు నాకు ప్రియుడు.",
+   "en": "One who hates no being, who is friendly and kind to all, free from 'I' and 'mine', equal in joy and sorrow, and forgiving, is dear to me."
+  },
+  "12.15": {
+   "t": [
+    "peace"
+   ],
+   "te": "ఎవరి వల్ల లోకం కలత చెందదో, లోకం వల్ల ఎవరు కలత చెందరో, ఆనందం, అసూయ, భయం, ఆందోళన లేనివారు నాకు ప్రియులు.",
+   "en": "One who does not disturb the world and is not disturbed by it, who is free from excitement, envy, fear and worry, is dear to me."
+  },
+  "15.7": {
+   "t": [
+    "soul"
+   ],
+   "te": "జీవలోకంలో ఉన్న ప్రతి జీవాత్మ నా శాశ్వతమైన అంశమే.",
+   "en": "Every living soul in this world is an eternal part of me."
+  },
+  "15.15": {
+   "t": [
+    "faith"
+   ],
+   "te": "అందరి హృదయాలలో నేనే ఉన్నాను. జ్ఞాపకం, జ్ఞానం, మరపు నా నుండే వస్తాయి. వేదాలన్నిటి ద్వారా తెలుసుకోవలసినవాడిని నేనే.",
+   "en": "I dwell in the hearts of all. Memory, knowledge and forgetting come from me. I am the one to be known through all the Vedas."
+  },
+  "16.21": {
+   "t": [
+    "anger"
+   ],
+   "te": "కామం, క్రోధం, లోభం — ఈ మూడు మనిషిని నాశనం చేసే నరకానికి ద్వారాలు. కాబట్టి ఈ మూడింటినీ వదిలిపెట్టాలి.",
+   "en": "Lust, anger and greed are the three gates to hell that ruin a person. So one must give up these three."
+  },
+  "17.15": {
+   "t": [
+    "students"
+   ],
+   "te": "ఇతరులను బాధించని, సత్యమైన, ప్రియమైన, మేలు చేసే మాటలు మాట్లాడటం, సద్గ్రంథాలు చదవడం — ఇదే వాక్కు తపస్సు.",
+   "en": "Speaking words that do not hurt, that are true, kind and helpful, and regular study of good books: this is discipline of speech."
+  },
+  "17.20": {
+   "t": [
+    "duty"
+   ],
+   "te": "ఇవ్వడం నా కర్తవ్యం అని భావించి, తిరిగి ఏమీ ఆశించకుండా, తగిన సమయంలో, తగిన చోట, తగిన వ్యక్తికి ఇచ్చే దానమే సాత్విక దానం.",
+   "en": "A gift given as a duty, expecting nothing back, at the right time and place to a worthy person, is a pure gift."
+  },
+  "18.46": {
+   "t": [
+    "karma",
+    "devotion"
+   ],
+   "te": "ఎవరి నుండి ప్రాణులన్నీ పుట్టాయో, ఎవరు ఈ జగత్తంతా వ్యాపించి ఉన్నారో, ఆ భగవంతుని తన పని ద్వారా పూజించి మనిషి సిద్ధిని పొందుతాడు.",
+   "en": "By worshipping, through one's own work, the One from whom all beings come and who fills this whole world, a person attains perfection."
+  },
+  "18.48": {
+   "t": [
+    "duty",
+    "karma"
+   ],
+   "te": "లోపాలు ఉన్నా సహజంగా వచ్చిన నీ పనిని వదలకు. పొగ అగ్నిని కప్పినట్లే, ప్రతి పనిలోనూ ఏదో ఒక లోపం ఉంటుంది.",
+   "en": "Do not give up the work natural to you, even if it has faults. Every effort has some fault, as fire is covered by smoke."
+  },
+  "18.65": {
+   "t": [
+    "devotion"
+   ],
+   "te": "నీ మనసు నాపై నిలుపు, నా భక్తుడివి కా, నన్ను పూజించు, నాకు నమస్కరించు. నువ్వు నన్నే చేరుకుంటావు. నువ్వు నాకు ప్రియుడివి, ఇది నా సత్య వాగ్దానం.",
+   "en": "Fix your mind on me, be devoted to me, worship me and bow to me. You will come to me; this I truly promise you, for you are dear to me."
+  },
+  "18.66": {
+   "t": [
+    "faith",
+    "devotion"
+   ],
+   "te": "అన్ని ధర్మాలను వదిలి నన్ను మాత్రమే శరణు పొందు. నిన్ను అన్ని పాపాల నుండి నేను విముక్తుడిని చేస్తాను. దుఃఖించకు.",
+   "en": "Leave aside all other duties and take refuge in me alone. I will free you from all sins. Do not grieve."
+  },
+  "18.78": {
+   "t": [
+    "faith",
+    "courage"
+   ],
+   "te": "యోగేశ్వరుడైన శ్రీకృష్ణుడు, ధనుర్ధారి అయిన అర్జునుడు ఎక్కడ ఉంటారో, అక్కడే సంపద, విజయం, ఐశ్వర్యం, స్థిరమైన నీతి ఉంటాయని నా నమ్మకం.",
+   "en": "Wherever there is Krishna, the lord of yoga, and Arjuna, the archer, there will surely be fortune, victory, prosperity and justice. This is my belief."
+  }
+ },
+ "songs": {
+  "note": "Suggested songs / chants shown per shloka (admin can edit). {c} = chapter, {v} = shloka number.",
+  "default": [
+   "Bhagavad Gita Chapter {c} Shloka {v} chanting",
+   "Krishnam Vande Jagadgurum",
+   "Hare Krishna Hare Rama bhajan"
+  ],
+  "topics": {
+   "karma": [
+    "Karmanye Vadhikaraste chanting",
+    "Bhagavad Gita Chapter {c} Shloka {v} chanting"
+   ],
+   "peace": [
+    "Om Namo Bhagavate Vasudevaya chant",
+    "Achyutam Keshavam bhajan"
+   ],
+   "mind": [
+    "Bhagavad Gita Chapter 6 chanting",
+    "Om Namo Bhagavate Vasudevaya chant"
+   ],
+   "anger": [
+    "Bhagavad Gita Chapter {c} Shloka {v} chanting",
+    "Krishnam Vande Jagadgurum"
+   ],
+   "courage": [
+    "Yada Yada Hi Dharmasya chanting",
+    "Bhagavad Gita Chapter {c} chanting"
+   ],
+   "soul": [
+    "Vasamsi Jirnani chanting",
+    "Om Namo Bhagavate Vasudevaya chant"
+   ],
+   "grief": [
+    "Vasamsi Jirnani chanting",
+    "Achyutam Keshavam bhajan"
+   ],
+   "devotion": [
+    "Govinda Namalu",
+    "Hare Krishna Hare Rama bhajan",
+    "Achyutam Keshavam bhajan"
+   ],
+   "faith": [
+    "Yada Yada Hi Dharmasya chanting",
+    "Krishnam Vande Jagadgurum"
+   ],
+   "students": [
+    "Bhagavad Gita Chapter {c} Shloka {v} chanting",
+    "Om Namo Bhagavate Vasudevaya chant"
+   ],
+   "duty": [
+    "Bhagavad Gita Chapter {c} Shloka {v} chanting",
+    "Krishnam Vande Jagadgurum"
+   ],
+   "balance": [
+    "Bhagavad Gita Chapter {c} Shloka {v} chanting",
+    "Om Namo Bhagavate Vasudevaya chant"
+   ]
+  }
+ }
 }

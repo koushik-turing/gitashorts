@@ -18,11 +18,18 @@
       s3: "3 · రూపం", duration: "వీడియో నిడివి",
       s4: "4 · మీ ఛానల్ (ఈ ఫోన్‌లో సేవ్ అవుతుంది)", logo: "లోగో (గుండ్రని చిత్రం)", removeLogo: "లోగో తీసివేయి",
       channel: "ఛానల్ పేరు", handle: "హ్యాండిల్ / వెబ్‌సైట్", cta: "వీడియోపై సందేశం", qrLink: "QR కోడ్ లింక్ (ఉదా: మీ YouTube ఛానల్)",
-      s5: "5 · శబ్దం", drone: "🎵 ప్రశాంత తంబుర", ownMusic: "📁 నా సంగీతం", silent: "🔇 వద్దు", startAt: "ఇక్కడి నుండి", test: "▶ విను",
-      musicHint: "మీకు హక్కు ఉన్న సంగీతం మాత్రమే వాడండి. YouTube నుండి తీసిన పాటలతో మీ షార్ట్ బ్లాక్ కావచ్చు.",
+      s5: "5 · శబ్దం & పాట", drone: "🎵 ప్రశాంత తంబుర", ownMusic: "📁 నా పాట", silent: "🔇 వద్దు", startAt: "ఇక్కడి నుండి", test: "🔁 పరీక్ష",
+      musicHint: "మీకు హక్కు ఉన్న సంగీతం మాత్రమే వాడండి.",
       s6: "6 · YouTube క్యాప్షన్", copy: "📋 కాపీ", about: "గురించి & క్రెడిట్స్",
       inapp: "డౌన్‌లోడ్ చేయడానికి ఈ పేజీని Chrome / Safari లో తెరవండి: ⋮ లేదా ••• నొక్కి \"Open in browser\" ఎంచుకోండి.",
       ctaDefault: "🙏 లైక్ · షేర్ · సబ్‌స్క్రైబ్",
+      songName: "పాట పేరు (వీడియోపై కనిపిస్తుంది)", songPh: "పాట పేరు టైప్ చేయండి / పేస్ట్ చేయండి…", searchYT: "▶ YT లో వెతుకు",
+      suggestRow: "సూచించిన పాటలు", suggested: "💡 సూచించిన పాట / శ్లోక గానం:", useThis: "ఇది వాడు ↵", on: "ఆన్", off: "ఆఫ్",
+      soundType: "వీడియోలో శబ్దం", now: "ఇప్పుడు", clip: "క్లిప్", spanW: "నిడివి",
+      playAll: "▶ పాట ప్లే", pause: "⏸ ఆపు", markStart: "🎯 ప్రారంభం గుర్తించు", startSet: "✅ సెట్ అయింది!", stop: "⏹ ఆపు",
+      needMusic: "ముందుగా మీ పాట ఫైల్ ఎంచుకోండి.", customTitle: "✍️ మీ సొంత వచనం టైప్ చేయండి (ఏ శ్లోకమైనా / సందేశమైనా)",
+      cHeadPh: "శీర్షిక (ఉదా: నేటి గీతా సందేశం)", cTextPh: "వచనం / శ్లోక పంక్తులు…", cRefPh: "ఆధారం (ఉదా: భగవద్గీత 2.47)",
+      applyCustom: "⚡ ఈ వచనంతో తయారు చేయి", exitCustom: "↩ శ్లోకాలకు తిరిగి", needText: "ముందుగా వచనం టైప్ చేయండి.",
       recording: (s) => `🔴 రికార్డ్ అవుతోంది… ${s} సె. ఈ ట్యాబ్ మూసివేయకండి.`, ready: "✅ వీడియో సిద్ధం!", copied: "✅ కాపీ అయింది",
       noRec: "ఈ బ్రౌజర్ వీడియో తయారు చేయలేదు. Chrome వాడండి.", webmNote: "ఈ బ్రౌజర్ .webm ఫైల్ ఇస్తుంది. MP4 కోసం Chrome / Safari వాడండి.",
     },
@@ -37,21 +44,28 @@
       s3: "3 · Look", duration: "Video length",
       s4: "4 · Your channel (saved on this phone)", logo: "Logo (round image)", removeLogo: "Remove logo",
       channel: "Channel name", handle: "Handle / website", cta: "Message on video", qrLink: "QR code link (e.g. your YouTube channel)",
-      s5: "5 · Sound", drone: "🎵 Calm drone", ownMusic: "📁 My music", silent: "🔇 None", startAt: "Start from", test: "▶ Test",
-      musicHint: "Use only music you have rights to. Songs copied from YouTube can get your Short blocked.",
+      s5: "5 · Sound & song", drone: "🎵 Calm drone", ownMusic: "📁 My song", silent: "🔇 None", startAt: "Start from", test: "🔁 Test",
+      musicHint: "Use only music you have rights to.",
       s6: "6 · Caption for YouTube", copy: "📋 Copy", about: "About & credits",
       inapp: "To download, open this page in Chrome / Safari: tap ⋮ or ••• → \"Open in browser\".",
       ctaDefault: "🙏 Like · Share · Subscribe",
+      songName: "Song name (shown on video)", songPh: "Type or paste song name…", searchYT: "▶ Search YT",
+      suggestRow: "Suggested songs", suggested: "💡 Suggested song / chant:", useThis: "Use this ↵", on: "ON", off: "OFF",
+      soundType: "Sound in the video", now: "Now", clip: "Clip", spanW: "Length",
+      playAll: "▶ Play song", pause: "⏸ Pause", markStart: "🎯 Mark start", startSet: "✅ Start set!", stop: "⏹ Stop",
+      needMusic: "Choose your song file first.", customTitle: "✍️ Type your own text (any shloka / message)",
+      cHeadPh: "Heading (e.g. Today's Gita message)", cTextPh: "Text / shloka lines…", cRefPh: "Reference (e.g. Bhagavad Gita 2.47)",
+      applyCustom: "⚡ Make from this text", exitCustom: "↩ Back to shlokas", needText: "Type some text first.",
       recording: (s) => `🔴 Recording… ${s}s left. Keep this tab open.`, ready: "✅ Video ready!", copied: "✅ Copied",
       noRec: "This browser cannot make videos. Please use Chrome.", webmNote: "This browser gives a .webm file. Use Chrome / Safari for MP4.",
     },
   };
 
-  const DEFAULTS = { uiLang: "te", script: "te", meaning: "both", theme: "saffron", dur: 30, sound: "drone",
+  const DEFAULTS = { uiLang: "te", script: "te", meaning: "both", theme: "saffron", dur: 30, sound: "drone", song: "", suggest: true,
     brand: { name: "", handle: "", cta: "", qr: "", logo: "" }, last: { c: 2, v: 47 } };
 
   let S = load();
-  let DATA = null, MEAN = null, cur = null, L = null, animStart = performance.now(), recording = false;
+  let DATA = null, MEAN = null, cur = null, L = null, animStart = performance.now(), recording = false, customMode = false;
   const cv = $("cv"), ctx = cv.getContext("2d");
   const logoImg = new Image();
 
@@ -70,6 +84,7 @@
     $("uiTe").classList.toggle("active", S.uiLang === "te"); $("uiEn").classList.toggle("active", S.uiLang === "en");
     $("brandCta").placeholder = tr("ctaDefault");
     fillChapters(); buildTopics(); buildThemes(); updateMeaningNote();
+    if (DATA) { paintSuggest(); paintPlayBtns(); }
   }
 
   /* ---------- data ---------- */
@@ -95,14 +110,14 @@
 
   function select(c, v) {
     const s = find(c, v); if (!s) return;
-    cur = s; S.last = { c, v }; save();
+    cur = s; S.last = { c, v }; save(); customMode = false;
     $("selChapter").value = c; fillVerses(c); $("selVerse").value = v;
     $("ownTe").value = ""; $("ownEn").value = "";
-    updateMeaningNote(); relayout(true);
+    updateMeaningNote(); paintSuggest(); relayout(true);
   }
 
   function meaningFor(s) {
-    const m = MEAN.meanings[key(s.c, s.v)] || {};
+    const m = customMode ? {} : (MEAN.meanings[key(s.c, s.v)] || {});
     const ownTe = $("ownTe").value.trim(), ownEn = $("ownEn").value.trim();
     return { te: ownTe || m.te || "", en: ownEn || m.en || "" };
   }
@@ -117,7 +132,8 @@
   function renderState() {
     const m = meaningFor(cur);
     return { sh: cur, script: S.script, meaning: S.meaning, mTe: m.te, mEn: m.en, theme: S.theme,
-      chapterName: chName(cur.c), brand: { ...S.brand, cta: S.brand.cta || tr("ctaDefault"), logoImg } };
+      chapterName: chName(cur.c), brand: { ...S.brand, cta: S.brand.cta || tr("ctaDefault"), logoImg },
+      song: (S.song || "").trim(), bars: barLevels(), custom: customMode ? customText() : null };
   }
   function relayout(restart) {
     if (!cur) return;
@@ -211,8 +227,21 @@
   logoImg.onload = () => relayout(false);
 
   /* ---------- sound ---------- */
-  let actx = null, musicEl = null, musicNode = null, musicGain = null;
-  function audio() { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); return actx; }
+  let actx = null, musicEl = null, musicNode = null, musicGain = null, analyser = null, bins = null, monitorOn = false;
+  function audio() {
+    if (!actx) {
+      actx = new (window.AudioContext || window.webkitAudioContext)();
+      analyser = actx.createAnalyser(); analyser.fftSize = 64; analyser.smoothingTimeConstant = 0.7;
+      bins = new Uint8Array(analyser.frequencyBinCount); analyser.connect(actx.destination);
+    }
+    return actx;
+  }
+  // 24 bar heights (0..1) from the music that is playing; null = nothing playing (bars move gently)
+  function barLevels() {
+    if (!analyser || !monitorOn) return null;
+    analyser.getByteFrequencyData(bins);
+    return Array.from({ length: 24 }, (_, i) => bins[Math.min(bins.length - 1, i + 1)] / 255);
+  }
 
   // Tanpura-style drone, made in code (no copyright). Returns a stop() function.
   function startDrone(outs, seconds) {
@@ -237,26 +266,102 @@
     return () => { nodes.forEach((n) => { try { n.stop(); } catch (e) { } }); master.disconnect(); };
   }
 
+  const span = () => TEST_DUR || S.dur;
+  const fmt = (x) => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, "0")}`;
+  let trimStart = 0, playMode = "", stopTimer = null, droneStop = null;
+
   App.onMusic = (e) => {
     const f = e.target.files[0]; if (!f) return;
-    if (musicEl) { musicEl.pause(); }
+    stopAllPlay();
+    if (musicEl) { musicEl.pause(); try { musicNode.disconnect(); } catch (er) { } }
+    const a = audio();
     musicEl = new Audio(); musicEl.src = URL.createObjectURL(f); musicEl.preload = "auto";
-    musicEl.onloadedmetadata = () => { $("musicStart").max = Math.max(0, Math.floor(musicEl.duration - 5)); $("musicStart").value = 0; App.onMusicStart(); };
-    const a = audio(); musicNode = a.createMediaElementSource(musicEl); musicGain = a.createGain(); musicNode.connect(musicGain); musicGain.connect(a.destination);
+    musicEl.ontimeupdate = () => { $("nowLbl").textContent = fmt(musicEl.currentTime); };
+    musicEl.onloadedmetadata = () => { trimStart = 0; clampTrim(); };
+    musicEl.onended = () => { if (playMode === "all") stopAllPlay(); };
+    musicNode = a.createMediaElementSource(musicEl); musicGain = a.createGain();
+    musicNode.connect(musicGain); musicGain.connect(analyser);
   };
-  const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-  App.onMusicStart = () => { $("startLbl").textContent = fmt(+$("musicStart").value); };
-  let testStop = null;
+  function clampTrim() {
+    const max = musicEl && isFinite(musicEl.duration) ? Math.max(0, musicEl.duration - span()) : 0;
+    trimStart = Math.min(Math.max(0, trimStart), max);
+    const r = $("musicStart"); r.max = max; r.value = trimStart;
+    $("clipLbl").textContent = `${fmt(trimStart)} ➔ ${fmt(trimStart + span())}`;
+    $("spanLbl").textContent = `${span()}s`;
+  }
+  App.onMusicStart = () => { trimStart = +$("musicStart").value; clampTrim(); };
+  function paintPlayBtns() {
+    $("btnPlayAll").textContent = playMode === "all" ? tr("pause") : tr("playAll");
+    $("btnMark").textContent = tr("markStart");
+    $("btnTest").textContent = playMode === "test" ? tr("stop") : tr("test");
+    $("btnTest").classList.toggle("stopping", playMode === "test");
+  }
+  function stopAllPlay() {
+    clearTimeout(stopTimer);
+    if (musicEl) musicEl.pause();
+    if (droneStop) { droneStop(); droneStop = null; }
+    monitorOn = false; playMode = ""; if (DATA) paintPlayBtns();
+  }
+  App.playAll = async () => {
+    if (!musicEl) { alert(tr("needMusic")); return; }
+    if (playMode === "all") { stopAllPlay(); return; }
+    stopAllPlay(); await audio().resume(); await musicEl.play();
+    monitorOn = true; playMode = "all"; paintPlayBtns();
+  };
+  App.markStart = (btn) => {
+    if (!musicEl) { alert(tr("needMusic")); return; }
+    trimStart = musicEl.currentTime; clampTrim();
+    btn.textContent = tr("startSet"); setTimeout(() => { btn.textContent = tr("markStart"); }, 1200);
+  };
   App.testMusic = async () => {
     const a = audio(); await a.resume();
-    if (testStop) { testStop(); testStop = null; return; }
-    if (S.sound === "drone") { const stop = startDrone([a.destination], 8); testStop = stop; setTimeout(() => { if (testStop === stop) { stop(); testStop = null; } }, 8000); }
-    else if (S.sound === "file" && musicEl) {
-      musicEl.currentTime = +$("musicStart").value; musicEl.play();
-      testStop = () => musicEl.pause(); setTimeout(() => { if (testStop) { testStop(); testStop = null; } }, 8000);
-    }
+    if (playMode === "test") { stopAllPlay(); return; }
+    stopAllPlay();
+    if (S.sound === "drone") droneStop = startDrone([analyser], span());
+    else if (S.sound === "file") { if (!musicEl) { alert(tr("needMusic")); return; } musicEl.currentTime = trimStart; await musicEl.play(); }
+    else return;
+    monitorOn = true; playMode = "test"; paintPlayBtns();
+    stopTimer = setTimeout(stopAllPlay, span() * 1000);
   };
-  function soundUi() { $("fileMusicBox").classList.toggle("hidden", S.sound !== "file"); }
+
+  /* ---------- song name, YouTube search, suggestions ---------- */
+  function suggestionFor() {
+    const songs = MEAN.songs || { default: ["Bhagavad Gita chanting"], topics: {} };
+    if (customMode || !cur) return songs.default[songs.default.length - 1];
+    const m = MEAN.meanings[key(cur.c, cur.v)];
+    const list = (m && m.t && songs.topics[m.t[0]]) || songs.default;
+    return list[(cur.c * 7 + cur.v) % list.length].replace("{c}", cur.c).replace("{v}", cur.v);
+  }
+  function paintSuggest() {
+    $("suggestCard").classList.toggle("hidden", !S.suggest);
+    $("suggestToggle").textContent = S.suggest ? tr("on") : tr("off");
+    $("suggestToggle").classList.toggle("active", S.suggest);
+    $("suggestName").textContent = suggestionFor();
+  }
+  App.onSong = () => { S.song = $("songName").value; save(); relayout(false); };
+  App.searchYT = () => {
+    const q = ($("songName").value.trim() || suggestionFor());
+    window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`, "_blank", "noopener");
+  };
+  App.toggleSuggest = () => { S.suggest = !S.suggest; save(); paintSuggest(); };
+  App.useSuggest = () => { $("songName").value = suggestionFor(); App.onSong(); };
+
+  /* ---------- own text ---------- */
+  function customText() {
+    const lines = $("cText").value.split("\n").map((x) => x.trim()).filter(Boolean);
+    return { head: $("cHead").value.trim(), lines, ref: $("cRef").value.trim() };
+  }
+  App.applyCustom = () => {
+    if (!customText().lines.length) { alert(tr("needText")); return; }
+    customMode = true; updateMeaningNote(); paintSuggest(); relayout(true);
+  };
+  App.exitCustom = () => { if (customMode) select(cur.c, cur.v); };
+  App.onCustomInput = () => { if (customMode) { if (!customText().lines.length) return; relayout(false); } };
+
+  function soundUi() {
+    $("fileMusicBox").classList.toggle("hidden", S.sound !== "file");
+    document.querySelectorAll(".file-only").forEach((b) => b.classList.toggle("hidden", S.sound !== "file"));
+  }
 
   /* ---------- recording ---------- */
   function pickMime() {
@@ -272,16 +377,18 @@
     const secs = TEST_DUR || S.dur;
     const stream = cv.captureStream(30);
     let stopSound = () => {};
+    stopAllPlay();
     if (S.sound !== "none") {
       const a = audio(); await a.resume();
       const dest = a.createMediaStreamDestination();
-      if (S.sound === "drone") stopSound = startDrone([dest, a.destination], secs);
+      if (S.sound === "drone") { stopSound = startDrone([dest, analyser], secs); monitorOn = true; }
       else if (S.sound === "file" && musicEl) {
-        musicGain.connect(dest); musicEl.currentTime = +$("musicStart").value;
+        musicGain.connect(dest); musicEl.currentTime = trimStart;
         const g = musicGain.gain; g.cancelScheduledValues(a.currentTime); g.setValueAtTime(1, a.currentTime);
         g.setValueAtTime(1, a.currentTime + Math.max(0, secs - 1.2)); g.linearRampToValueAtTime(0, a.currentTime + secs);
-        await musicEl.play();
-        stopSound = () => { musicEl.pause(); try { musicGain.disconnect(dest); } catch (e) { } musicGain.gain.value = 1; };
+        await musicEl.play(); monitorOn = true;
+        stopSound = () => { musicEl.pause(); try { musicGain.disconnect(dest); } catch (e) { }
+          musicGain.gain.cancelScheduledValues(a.currentTime); musicGain.gain.setValueAtTime(1, a.currentTime); };
       }
       dest.stream.getAudioTracks().forEach((tk) => stream.addTrack(tk));
     }
@@ -297,13 +404,13 @@
     let left = Math.ceil(secs); st.textContent = tr("recording")(left);
     const iv = setInterval(() => { left--; if (left > 0) st.textContent = tr("recording")(left); }, 1000);
     await new Promise((r) => setTimeout(r, secs * 1000));
-    rec.stop(); clearInterval(iv); stopSound();
+    rec.stop(); clearInterval(iv); stopSound(); monitorOn = false;
     await done;
     stream.getTracks().forEach((tk) => tk.stop());
     const type = (rec.mimeType || mime || "video/webm").split(";")[0];
     const ext = type.includes("mp4") ? "mp4" : "webm";
     lastBlob = new Blob(chunks, { type });
-    lastName = `BhagavadGita_${cur.c}_${cur.v}_${S.meaning}.${ext}`;
+    lastName = customMode ? `GitaShort_custom.${ext}` : `BhagavadGita_${cur.c}_${cur.v}_${S.meaning}.${ext}`;
     const url = URL.createObjectURL(lastBlob);
     $("resultVideo").src = url; $("btnDownload").href = url; $("btnDownload").download = lastName;
     $("fileNote").textContent = `${lastName} · ${(lastBlob.size / 1048576).toFixed(1)} MB` + (ext === "webm" ? " · " + tr("webmNote") : "");
@@ -326,12 +433,19 @@
   /* ---------- caption ---------- */
   function updateCaption() {
     if (!cur) return;
+    if (customMode) {
+      const c = customText();
+      $("caption").value = [c.head || "భగవద్గీత", "", ...c.lines, "", c.ref, "", ...(S.song ? ["🎵 " + S.song, ""] : []),
+        "#BhagavadGita #భగవద్గీత #Gita #Krishna #శ్రీకృష్ణ #TeluguShorts #Shorts"].join("\n");
+      return;
+    }
     const m = meaningFor(cur), ch = chName(cur.c);
     const first = (m.te || m.en || "").split(/[.।]/)[0];
     const title = `భగవద్గీత ${cur.c}.${cur.v} | ${first}`.slice(0, 95);
     const lines = [title, "", ...(cur.sp_te ? [cur.sp_te] : []), ...cur.te, ""];
     if (m.te) lines.push("భావం: " + m.te);
     if (m.en) lines.push("Meaning: " + m.en);
+    if (S.song) lines.push("", "🎵 " + S.song);
     lines.push("", `Bhagavad Gita ${cur.c}.${cur.v} · ${ch.en} (${ch.te})`, "",
       "#BhagavadGita #భగవద్గీత #Gita #Krishna #శ్రీకృష్ణ #GitaShloka #TeluguShorts #Shorts #Sanatana #Dharma");
     $("caption").value = lines.join("\n");
@@ -351,10 +465,11 @@
     fillBrand(); applyUiLang();
     seg("segScript", "script", () => relayout(true));
     seg("segMeaning", "meaning", () => { updateMeaningNote(); relayout(true); });
-    seg("segDur", "dur");
-    seg("segSound", "sound", soundUi); soundUi();
+    seg("segDur", "dur", clampTrim);
+    seg("segSound", "sound", () => { stopAllPlay(); soundUi(); }); soundUi();
+    $("songName").value = S.song || ""; clampTrim();
     const last = find(S.last.c, S.last.v) ? S.last : DEFAULTS.last;
-    select(last.c, last.v);
+    select(last.c, last.v); paintSuggest(); paintPlayBtns();
     // Fonts arrive from Google Fonts after the first paint: lay out again once they are in.
     await Promise.all(["Noto Serif Telugu", "Noto Sans Telugu", "Tiro Devanagari Sanskrit", "Noto Serif", "Poppins"].map((f) =>
       document.fonts.load(`700 40px "${f}"`, "అआa").catch(() => null)));
@@ -363,7 +478,7 @@
     window.__ready = true;
     requestAnimationFrame(frame);
   }
-  App._state = () => ({ S, cur, L });
+  App._state = () => ({ S, cur, L, customMode, trimStart, playMode, bars: barLevels() });
   App._select = select;
   window.App = App;
   start().catch((e) => { console.error(e); document.body.insertAdjacentHTML("afterbegin", `<div class="banner">Error: ${e.message}</div>`); });

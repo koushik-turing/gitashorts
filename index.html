@@ -72,6 +72,18 @@
         <div id="searchResults" class="chips list"></div>
       </div>
 
+      <!-- 1b. Own text -->
+      <details class="card" id="customCard">
+        <summary data-i18n="customTitle">✍️ Type your own text (any shloka / message)</summary>
+        <input id="cHead" type="text" maxlength="60" data-i18n-ph="cHeadPh" placeholder="Heading (e.g. Today's Gita message)" oninput="App.onCustomInput()">
+        <textarea id="cText" rows="4" data-i18n-ph="cTextPh" placeholder="Text / shloka lines…" oninput="App.onCustomInput()"></textarea>
+        <input id="cRef" type="text" maxlength="60" data-i18n-ph="cRefPh" placeholder="Reference (e.g. Bhagavad Gita 2.47)" oninput="App.onCustomInput()">
+        <div class="row-btns">
+          <button class="btn small primary" onclick="App.applyCustom()" data-i18n="applyCustom">⚡ Make from this text</button>
+          <button class="btn small" onclick="App.exitCustom()" data-i18n="exitCustom">↩ Back to shlokas</button>
+        </div>
+      </details>
+
       <!-- 2. Language -->
       <div class="card">
         <h2 data-i18n="s2">2 · Language</h2>
@@ -124,20 +136,43 @@
           <input id="brandQr" type="url" placeholder="https://youtube.com/@yourchannel" oninput="App.onBrand()"></label>
       </div>
 
-      <!-- 5. Music -->
+      <!-- 5. Sound & song -->
       <div class="card">
         <h2 data-i18n="s5">5 · Sound</h2>
+        <label><span data-i18n="songName">Song name (shown on video)</span></label>
+        <div class="yt-row">
+          <input id="songName" type="text" maxlength="70" data-i18n-ph="songPh" placeholder="Type or paste song name…" oninput="App.onSong()">
+          <button class="btn yt" onclick="App.searchYT()" data-i18n="searchYT">▶ Search YT</button>
+        </div>
+        <div class="toggle-row">
+          <span data-i18n="suggestRow">Suggested songs</span>
+          <button id="suggestToggle" class="chip" onclick="App.toggleSuggest()">ON</button>
+        </div>
+        <div id="suggestCard" class="suggest">
+          <div class="hint" data-i18n="suggested">💡 Suggested song / chant:</div>
+          <b id="suggestName">—</b>
+          <button class="btn small" onclick="App.useSuggest()" data-i18n="useThis">Use this ↵</button>
+        </div>
+        <label><span data-i18n="soundType">Sound in the video</span></label>
         <div class="seg" id="segSound">
           <button data-v="drone" data-i18n="drone">🎵 Calm drone</button>
           <button data-v="file" data-i18n="ownMusic">📁 My music</button>
           <button data-v="none" data-i18n="silent">🔇 None</button>
         </div>
-        <div id="fileMusicBox" class="hidden">
-          <input id="musicFile" type="file" accept="audio/*" onchange="App.onMusic(event)">
-          <label><span data-i18n="startAt">Start from</span> <b id="startLbl">0:00</b>
-            <input id="musicStart" type="range" min="0" max="0" step="0.5" value="0" oninput="App.onMusicStart()"></label>
-          <button class="btn small" onclick="App.testMusic()" data-i18n="test">▶ Test</button>
-          <p class="hint" data-i18n="musicHint">Use only music you have rights to. Songs copied from YouTube can get your Short blocked.</p>
+        <div id="fileMusicBox" class="trim hidden">
+          <input id="musicFile" type="file" accept="audio/*,video/mp4" onchange="App.onMusic(event)">
+          <div class="readout">
+            <span><span data-i18n="now">Now</span>: <b id="nowLbl">0:00</b></span>
+            <span><span data-i18n="clip">Clip</span>: <b id="clipLbl">0:00 ➔ 0:30</b></span>
+            <span><span data-i18n="spanW">Length</span>: <b id="spanLbl">30s</b></span>
+          </div>
+          <input id="musicStart" type="range" min="0" max="0" step="0.5" value="0" oninput="App.onMusicStart()">
+          <p class="hint" data-i18n="musicHint">Use only music you have rights to.</p>
+        </div>
+        <div class="trim-btns">
+          <button id="btnPlayAll" class="btn small file-only" onclick="App.playAll()">▶ Play song</button>
+          <button id="btnMark" class="btn small mark file-only" onclick="App.markStart(this)">🎯 Mark start</button>
+          <button id="btnTest" class="btn small test" onclick="App.testMusic()">🔁 Test</button>
         </div>
       </div>
 
