@@ -163,11 +163,10 @@
           <div class="chips style-chips" id="styleChips"></div>
           <div class="readout"><span><span data-i18n="selected">Selected</span>: <b id="styleLbl">—</b></span></div>
           <div class="lib-btns">
-            <button class="btn small" onclick="App.newTune()" data-i18n="newTune">🔀 New tune</button>
+            <button class="btn small" onclick="App.newTune()" data-i18n="newTune">🔀 Another part</button>
             <button class="btn small" onclick="App.styleToSong()" data-i18n="nameOnVideo">🏷️ Name on video</button>
-            <label class="check"><input type="checkbox" id="bellsChk" onchange="App.onBells()"> <span data-i18n="bells">🔔 Bells</span></label>
           </div>
-          <p class="hint" data-i18n="musicMade">Made by this site in your browser — free to use, no copyright.</p>
+          <p class="hint" data-i18n="musicMade">Real recordings by real musicians — free licences. The credit is added to your caption automatically.</p>
         </div>
         <div id="fileMusicBox" class="trim hidden">
           <input id="musicFile" type="file" accept="audio/*,video/mp4" onchange="App.onMusic(event)">
@@ -200,7 +199,8 @@
         <summary data-i18n="about">About &amp; credits</summary>
         <p>Sanskrit text: <a href="https://github.com/vedicscriptures/bhagavad-gita" target="_blank" rel="noopener">vedicscriptures/bhagavad-gita</a> (GPL-3.0), converted to Telugu letters automatically.</p>
         <p>Telugu &amp; English meanings: written for this site in simple words (draft, being reviewed).</p>
-        <p>Music: made by this site's own code in your browser (traditional ragas, tunes generated fresh). Free to use, no copyright claims.</p>
+        <p>Music: real recordings from <a href="https://freesound.org" target="_blank" rel="noopener">Freesound</a>, each under CC0 or CC BY. Thank you to every musician:</p>
+        <ul id="musicCredits" class="credits"></ul>
         <p>Fonts: Google Fonts (Open Font License). QR code: qrcode-generator by Kazuhiko Arase (MIT).</p>
         <p>Your videos are made on your own device. Nothing is uploaded.</p>
       </details>
