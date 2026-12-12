@@ -22,13 +22,14 @@
     return calm.length ? calm[((c || 0) * 7 + (v || 0)) % calm.length] : (list()[0] || {}).id;
   }
 
-  async function decode(actx, t) {
+  function decode(actx, t) {                       // keeps the promise, so a recording still loading is not downloaded twice
     if (cache.has(t.id)) return cache.get(t.id);
-    const ab = await fetch(t.file).then((r) => { if (!r.ok) throw new Error(t.file + " " + r.status); return r.arrayBuffer(); });
-    const buf = await new Promise((res, rej) => { const p = actx.decodeAudioData(ab, res, rej); if (p && p.catch) p.catch(rej); });
-    cache.set(t.id, buf);
+    const job = fetch(t.file).then((r) => { if (!r.ok) throw new Error(t.file + " " + r.status); return r.arrayBuffer(); })
+      .then((ab) => new Promise((res, rej) => { const p = actx.decodeAudioData(ab, res, rej); if (p && p.catch) p.catch(rej); }));
+    job.catch(() => { if (cache.get(t.id) === job) cache.delete(t.id); });   // failed: try again next time
+    cache.set(t.id, job);
     while (cache.size > 3) cache.delete(cache.keys().next().value);
-    return buf;
+    return job;
   }
   function preload(actx, id) { const t = byId(id); if (t) decode(actx, t).catch(() => null); }
 

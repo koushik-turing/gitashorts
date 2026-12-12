@@ -348,8 +348,9 @@
     $("btnTest").textContent = playMode === "test" ? tr("stop") : tr("test");
     $("btnTest").classList.toggle("stopping", playMode === "test");
   }
+  let playGen = 0;                                                  // bumps on every stop: a slow load that finishes late is ignored
   function stopAllPlay() {
-    clearTimeout(stopTimer);
+    playGen++; clearTimeout(stopTimer);
     if (musicEl) musicEl.pause();
     if (libStop) { libStop(); libStop = null; }
     monitorOn = false; playMode = ""; if (DATA) paintPlayBtns();
@@ -371,8 +372,9 @@
     stopAllPlay();
     if (S.sound === "lib") {
       if (!M) { alert(tr("noEngine")); return; }
-      $("btnTest").disabled = true;
+      $("btnTest").disabled = true; const gen = playGen;
       let buf; try { buf = await libBuffer(span()); } catch (e) { console.warn(e); alert(tr("musicFail")); return; } finally { $("btnTest").disabled = false; }
+      if (gen !== playGen) return;                                  // another recording was chosen meanwhile
       libStop = playBuffer(buf, [analyser]);
     }
     else if (S.sound === "file") { if (!musicEl) { alert(tr("needMusic")); return; } musicEl.currentTime = trimStart; await musicEl.play(); }

@@ -63,6 +63,8 @@ details summary { cursor: pointer; color: var(--gold); font-size: 14px; }
 @media (max-width: 760px) {
   .preview { position: static; flex-basis: 100%; }
   .canvas-wrap { width: min(78vw, 320px); }
+  .chip { min-height: 36px; }
+  .seg button { min-height: 38px; }
 }
 
 .yt-row { display: flex; gap: 6px; }
